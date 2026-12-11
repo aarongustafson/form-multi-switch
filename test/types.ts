@@ -3,8 +3,7 @@ import {
 	type MultiSwitchBehaviorModule,
 	type MultiSwitchConfiguration,
 	type MultiSwitchState,
-} from '../form-multi-switch.js';
-import { defineFormMultiSwitch } from '../define.js';
+} from '@aarongustafson/form-multi-switch';
 
 const configuration: MultiSwitchConfiguration = {
 	name: 'density',
@@ -29,7 +28,6 @@ control.label = 'Density';
 const state: MultiSwitchState = control.state;
 const ready: Promise<void> = control.ready;
 const refreshed: Promise<void> = control.refresh();
-const defined: boolean = defineFormMultiSwitch();
 document.querySelector('form-multi-switch')?.configure(configuration);
 control.addEventListener('form-multi-switch:change', (event) => {
 	const value: string | null = event.detail.value;
@@ -51,4 +49,4 @@ class SpecializedSwitch extends FormMultiSwitchElement {
 		};
 	}
 }
-console.log(state, ready, refreshed, defined, SpecializedSwitch);
+console.log(state, ready, refreshed, SpecializedSwitch);

@@ -325,10 +325,22 @@ control.addEventListener('form-multi-switch:change', (event) => {
 These events bubble, cross shadow boundaries, and aren’t cancelable. The radios
 still fire their native `input` and `change` events.
 
+All custom events dispatch from the component. Selection details contain a
+snapshot of the current `value`, tracked `previousValue`, and the triggering
+radio’s zero-based `index` in group order. `change` follows the native change
+event once selection styling is synchronized; equivalent values don’t emit.
+
 An `activate` event doesn’t promise that the selection changed: another listener
 can cancel the native click. Calling a radio’s `.click()` can also fire
 interaction events, but setting properties or resetting the form won’t.
 The custom interaction events start firing once the component is ready.
+
+`ready` follows successful setup and DOM/state updates, including refreshes,
+reconfiguration, and reconnection. Scheduled changes can share one setup attempt.
+`error` reports the thrown `error` and its `phase`: `configuration`, `module`,
+`initialization`, `enhancement`, or `cleanup`. Setup failures reject unfinished
+readiness and set `state` to `error`; cleanup failures are reported without necessarily
+changing state or a promise that has already settled.
 
 ## Behavior modules
 
@@ -400,6 +412,10 @@ You’ll find the same value in the element’s `data-multi-switch-state` attrib
 reconfiguring the group, changing `script`, refreshing, or reconnecting the
 element. If a new attempt replaces one in progress, the old promise rejects
 with an `AbortError`.
+
+Disconnecting doesn’t create a new readiness promise: a settled promise stays
+settled, while an unfinished attempt rejects. Reconnection creates a new
+attempt and promise.
 
 If something goes wrong, you’ll get an error event and a message in the console.
 Radios you’ve written stay usable without the segmented styling. Fixing invalid

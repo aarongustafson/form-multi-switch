@@ -150,4 +150,45 @@ describe('package metadata', () => {
 			),
 		).toBe(true);
 	});
+
+	it('describes the class-only package root re-export without claiming registration', async () => {
+		const root = manifest.modules.find(({ path }) => path === 'index.js');
+		const runtime = await import('../index.js');
+		expect(root).toBeDefined();
+		expect(root.exports).toEqual([
+			{
+				kind: 'js',
+				name: 'FormMultiSwitchElement',
+				declaration: {
+					name: 'FormMultiSwitchElement',
+					module: 'form-multi-switch.js',
+				},
+			},
+		]);
+		expect(runtime.FormMultiSwitchElement).toBe(FormMultiSwitchElement);
+	});
+
+	it.each([
+		[
+			'activate',
+			'value: string | null; previousValue: string | null; index: number',
+		],
+		[
+			'change',
+			'value: string | null; previousValue: string | null; index: number',
+		],
+		['ready', 'value: string | null'],
+		[
+			'error',
+			"error: unknown; phase: 'configuration' | 'module' | 'initialization' | 'enhancement' | 'cleanup'",
+		],
+	])(
+		'publishes the %s payload fields rather than an unresolved local alias',
+		(name, detail) => {
+			const event = declaration.events.find(
+				(event) => event.name === `form-multi-switch:${name}`,
+			);
+			expect(event.type.text).toBe(`CustomEvent<{ ${detail} }>`);
+		},
+	);
 });
