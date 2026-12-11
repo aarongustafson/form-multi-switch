@@ -639,6 +639,91 @@ describe('form-multi-switch', () => {
 		expect(element.querySelectorAll('fieldset')).toHaveLength(1);
 	});
 
+	it.each(['legend', 'choices'])(
+		'translates generated %s without replacing radios or resetting live state',
+		async (part) => {
+			const form = document.createElement('form');
+			document.body.append(form);
+			const element = document.createElement('form-multi-switch');
+			element.configure({ ...configuration, required: true });
+			const initialize = vi.fn();
+			vi.spyOn(element, 'loadModule').mockResolvedValue({ initialize });
+			element.script = './behavior.js';
+			await connect(element, form);
+			const fieldset = element.querySelector('fieldset');
+			const inputs = [...element.querySelectorAll('input')];
+			const nativeClick = vi.fn();
+			inputs[1].addEventListener('click', nativeClick);
+			element.value = 'compact';
+			inputs[1].focus();
+			const change = vi.fn();
+			const activate = vi.fn();
+			element.addEventListener('form-multi-switch:change', change);
+			element.addEventListener('form-multi-switch:activate', activate);
+
+			if (part === 'legend') element.label = 'Densité';
+			else
+				element.setAttribute(
+					'choices',
+					JSON.stringify(
+						choices.map((choice) => ({
+							...choice,
+							label: `<b>${choice.label}</b>`,
+						})),
+					),
+				);
+			await element.ready;
+
+			expect(element.querySelector('fieldset')).toBe(fieldset);
+			expect([...element.querySelectorAll('input')]).toEqual(inputs);
+			expect(document.activeElement).toBe(inputs[1]);
+			expect(element.value).toBe('compact');
+			expect(new FormData(form).get('density')).toBe('compact');
+			expect(inputs[0].defaultChecked).toBe(true);
+			expect(inputs[1].defaultChecked).toBe(false);
+			expect(inputs[0].required).toBe(true);
+			expect(inputs[2].disabled).toBe(true);
+			expect(element.querySelector('b')).toBeNull();
+			expect(
+				part === 'legend'
+					? fieldset.querySelector('legend').textContent
+					: inputs[1].labels[0].textContent,
+			).toBe(part === 'legend' ? 'Densité' : '<b>Compact</b>');
+			expect(initialize).toHaveBeenCalledTimes(2);
+			expect(change).not.toHaveBeenCalled();
+			expect(activate).not.toHaveBeenCalled();
+			form.reset();
+			await new Promise((resolve) => setTimeout(resolve, 0));
+			expect(element.value).toBe('comfortable');
+			expect(element.querySelector('[data-selected]').dataset.value).toBe(
+				'comfortable',
+			);
+			inputs[1].click();
+			expect(nativeClick).toHaveBeenCalledOnce();
+			expect(change.mock.calls[0][0].detail.previousValue).toBe(
+				'comfortable',
+			);
+		},
+	);
+
+	it('keeps explicit configure replacement and new reset defaults when only labels differ', async () => {
+		const form = document.createElement('form');
+		document.body.append(form);
+		const element = document.createElement('form-multi-switch');
+		element.configure(configuration);
+		await connect(element, form);
+		const input = element.querySelector('input');
+		element.value = 'compact';
+		element.configure({ ...configuration, label: 'Densité', value: null });
+		await element.ready;
+		expect(element.querySelector('input')).not.toBe(input);
+		expect(element.value).toBeNull();
+		element.value = 'compact';
+		form.reset();
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		expect(element.value).toBeNull();
+	});
+
 	it('ignores configuration attributes when authored markup supplies the group', async () => {
 		const element = authored();
 		const fieldset = element.querySelector('fieldset');

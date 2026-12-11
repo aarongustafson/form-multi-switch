@@ -24,12 +24,12 @@
 							"name": "label",
 							"fieldName": "label",
 							"type": { "text": "string" },
-							"description": "Generated legend text. Ignored when an authored fieldset supplies the group."
+							"description": "Generated legend text. Text-only updates retain native radios, selection, focus and reset defaults. Ignored when an authored fieldset supplies the group."
 						},
 						{
 							"name": "choices",
 							"type": { "text": "string" },
-							"description": "JSON array of labeled choices with optional value and disabled state. Ignored, without parsing, when an authored fieldset supplies the group."
+							"description": "JSON array of labeled choices with optional value and disabled state. Label-only changes retain radios and their live/reset state when the name, ordered values and disabled configuration are unchanged; configure() still replaces the group. Ignored, without parsing, when an authored fieldset supplies the group."
 						},
 						{
 							"name": "value",
@@ -78,7 +78,7 @@
 							"kind": "field",
 							"name": "label",
 							"type": { "text": "string | null" },
-							"description": "Authored legend text takes precedence over the component attribute. Assignments configure generated controls only."
+							"description": "Authored legend text takes precedence over the component attribute. Assignments configure generated controls only, retaining radios and live/reset state for text-only changes."
 						},
 						{
 							"kind": "field",

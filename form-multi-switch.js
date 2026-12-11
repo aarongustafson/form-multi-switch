@@ -205,6 +205,7 @@ export class FormMultiSwitchElement extends HTMLElement {
 		this._labels = [];
 		this._generatedFieldset = null;
 		this._signature = null;
+		this._labelSignature = null;
 		this._version = 0;
 		this._scheduled = null;
 		this._controller = null;
@@ -621,8 +622,11 @@ export class FormMultiSwitchElement extends HTMLElement {
 			});
 			const signature = JSON.stringify([
 				config.name,
+				config.choices.map(({ value, disabled }) => [value, disabled]),
+			]);
+			const labelSignature = JSON.stringify([
 				config.label,
-				config.choices,
+				config.choices.map(({ label }) => label),
 			]);
 			if (
 				signature !== this._signature ||
@@ -651,7 +655,17 @@ export class FormMultiSwitchElement extends HTMLElement {
 				this._generatedFieldset = fieldset;
 				this._signature = signature;
 				this._defaultApplied = false;
+			} else if (labelSignature !== this._labelSignature) {
+				this._generatedFieldset.querySelector('legend').textContent =
+					config.label;
+				const labels = this._generatedFieldset.querySelectorAll(
+					'[data-multi-switch-label]',
+				);
+				config.choices.forEach((choice, index) => {
+					labels[index].textContent = choice.label;
+				});
 			}
+			this._labelSignature = labelSignature;
 		} else if (!authored && this._generatedFieldset) {
 			throw new TypeError(
 				'Keep choices configured while using generated controls.',
