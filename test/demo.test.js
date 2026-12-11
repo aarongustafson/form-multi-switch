@@ -144,14 +144,23 @@ describe('demo examples', () => {
 		for (const section of sections) {
 			const pair = section.querySelector('.code-demo-pair');
 			expect(pair, section.textContent).not.toBeNull();
-			expect(pair.firstElementChild.tagName).toBe('MICRO-LIGHTER');
-			expect(
-				pair.firstElementChild.querySelector(':scope > pre > code'),
-			).not.toBeNull();
-			expect(pair.lastElementChild.classList.contains('demo')).toBe(true);
+			const host = pair.querySelector(
+				':scope > tabbed-interface[data-demo-tabs][presentation="linear"]',
+			);
+			expect(host).not.toBeNull();
+			const [code, live] = [...host.children].filter(
+				(element) => !element.hasAttribute('data-demo-tab'),
+			);
+			expect(code.tagName).toBe('MICRO-LIGHTER');
+			expect(code.querySelector(':scope > pre > code')).not.toBeNull();
+			expect(live.classList.contains('demo')).toBe(true);
 		}
 		for (const control of demo.querySelectorAll('form-multi-switch')) {
-			expect(control.closest('.code-demo-pair > .demo')).not.toBeNull();
+			expect(
+				control.closest(
+					'.code-demo-pair > tabbed-interface[data-demo-tabs] > .demo',
+				),
+			).not.toBeNull();
 		}
 	});
 
@@ -176,13 +185,16 @@ describe('demo examples', () => {
 			);
 			const pair = page.content.querySelector('.code-demo-pair');
 			expect(pair).not.toBeNull();
-			expect(pair.firstElementChild.tagName).toBe('MICRO-LIGHTER');
-			expect(
-				pair.firstElementChild.querySelector(':scope > pre > code'),
-			).not.toBeNull();
-			expect(
-				pair.lastElementChild.querySelector('form-multi-switch'),
-			).not.toBeNull();
+			const host = pair.querySelector(
+				':scope > tabbed-interface[data-demo-tabs][presentation="linear"]',
+			);
+			expect(host).not.toBeNull();
+			const [code, live] = [...host.children].filter(
+				(element) => !element.hasAttribute('data-demo-tab'),
+			);
+			expect(code.tagName).toBe('MICRO-LIGHTER');
+			expect(code.querySelector(':scope > pre > code')).not.toBeNull();
+			expect(live.querySelector('form-multi-switch')).not.toBeNull();
 		},
 	);
 

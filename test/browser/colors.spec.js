@@ -954,10 +954,13 @@ for (const demo of ['index.html', 'esm.html', 'unpkg.html']) {
 				await expect
 					.poll(() =>
 						pair.evaluate((element) => {
-							const code = element
+							const host = element.querySelector(
+								':scope > tabbed-interface[data-demo-tabs]',
+							);
+							const code = host
 								.querySelector(':scope > micro-lighter')
 								.getBoundingClientRect();
-							const live = element
+							const live = host
 								.querySelector(':scope > .demo')
 								.getBoundingClientRect();
 							return innerWidth === 1280
@@ -999,7 +1002,8 @@ for (const demo of ['index.html', 'esm.html', 'unpkg.html']) {
 			await expect(page.locator('#set-density')).toBeVisible();
 		}
 		await page.keyboard.press('Tab');
-		const controls = await page.locator('a, button').all();
+		await expect(page.locator('#demo-tabs-controls')).toBeHidden();
+		const controls = await page.locator('a:visible, button:visible').all();
 		for (const control of controls) await expectNativeFocus(control);
 		await page.locator('link[rel="stylesheet"]').evaluateAll((links) => {
 			for (const link of links) link.disabled = true;
