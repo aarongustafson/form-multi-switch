@@ -658,12 +658,17 @@ export class FormMultiSwitchElement extends HTMLElement {
 			} else if (labelSignature !== this._labelSignature) {
 				this._generatedFieldset.querySelector('legend').textContent =
 					config.label;
-				const labels = this._generatedFieldset.querySelectorAll(
-					'[data-multi-switch-label]',
+				const labels = new Map(
+					config.choices.map(({ value, label }) => [value, label]),
 				);
-				config.choices.forEach((choice, index) => {
-					labels[index].textContent = choice.label;
-				});
+				for (const input of this._generatedFieldset.querySelectorAll(
+					'input[type="radio"]',
+				)) {
+					if (labels.has(input.value)) {
+						this._labelContent(input.labels[0], input).textContent =
+							labels.get(input.value);
+					}
+				}
 			}
 			this._labelSignature = labelSignature;
 		} else if (!authored && this._generatedFieldset) {
@@ -762,6 +767,25 @@ export class FormMultiSwitchElement extends HTMLElement {
 		for (const input of this._inputs) input.checked = input.value === value;
 	}
 
+	_labelContent(label, input) {
+		let text = label.querySelector('[data-multi-switch-label]');
+		if (!text) {
+			text = this.ownerDocument.createElement('span');
+			text.setAttribute('data-multi-switch-label', '');
+			for (const node of [...label.childNodes]) {
+				if (
+					node === input ||
+					(node.nodeType === 1 &&
+						node.getAttribute('aria-hidden') === 'true')
+				)
+					continue;
+				text.append(node);
+			}
+			label.append(text);
+		}
+		return text;
+	}
+
 	_decorate() {
 		this._fieldset.setAttribute('data-multi-switch-group', '');
 		this._labels.forEach((label, index) => {
@@ -773,20 +797,7 @@ export class FormMultiSwitchElement extends HTMLElement {
 				index === this._labels.length - 1,
 			);
 			this._inputs[index].setAttribute('data-multi-switch-input', '');
-			if (!label.querySelector('[data-multi-switch-label]')) {
-				const text = this.ownerDocument.createElement('span');
-				text.setAttribute('data-multi-switch-label', '');
-				for (const node of [...label.childNodes]) {
-					if (
-						node === this._inputs[index] ||
-						(node.nodeType === 1 &&
-							node.getAttribute('aria-hidden') === 'true')
-					)
-						continue;
-					text.append(node);
-				}
-				label.append(text);
-			}
+			this._labelContent(label, this._inputs[index]);
 		});
 	}
 

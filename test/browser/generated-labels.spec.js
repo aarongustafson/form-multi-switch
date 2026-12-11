@@ -32,9 +32,13 @@ test('generated translations retain native selection, focus, nodes and reset def
 	await expect(
 		control.getByRole('radio', { name: 'Compact', exact: true }),
 	).toBeChecked();
-	await page.evaluate(() => {
+	await page.evaluate(async () => {
 		const control = document.querySelector('form-multi-switch');
 		window.retainedRadio = control.querySelector('input[value="compact"]');
+		control
+			.querySelector('fieldset')
+			.append(control.querySelector('label'));
+		await control.refresh();
 		window.interactionEvents = [];
 		window.nativeClicks = 0;
 		window.retainedRadio.addEventListener(
@@ -77,6 +81,12 @@ test('generated translations retain native selection, focus, nodes and reset def
 					defaultChecked: input.defaultChecked,
 					valid: input.checkValidity(),
 					events: window.interactionEvents,
+					labels: Object.fromEntries(
+						[...element.querySelectorAll('input')].map((input) => [
+							input.value,
+							input.labels[0].textContent,
+						]),
+					),
 				};
 			}),
 		).toEqual({
@@ -87,6 +97,18 @@ test('generated translations retain native selection, focus, nodes and reset def
 			defaultChecked: false,
 			valid: true,
 			events: [],
+			labels:
+				part === 'legend'
+					? {
+							comfortable: 'Comfortable',
+							compact: 'Compact',
+							condensed: 'Condensed',
+						}
+					: {
+							comfortable: 'Confortable',
+							compact: 'Compacte',
+							condensed: 'Condensée',
+						},
 		});
 	}
 	await expect(control.getByRole('group')).toHaveAccessibleName('Densité');
@@ -109,8 +131,8 @@ test('generated translations retain native selection, focus, nodes and reset def
 	).toEqual({
 		clicks: 1,
 		details: [
-			{ value: 'compact', previousValue: 'comfortable', index: 1 },
-			{ value: 'compact', previousValue: 'comfortable', index: 1 },
+			{ value: 'compact', previousValue: 'comfortable', index: 0 },
+			{ value: 'compact', previousValue: 'comfortable', index: 0 },
 		],
 	});
 	await control.evaluate((element) => {

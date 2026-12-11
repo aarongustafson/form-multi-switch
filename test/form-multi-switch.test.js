@@ -706,6 +706,84 @@ describe('form-multi-switch', () => {
 		},
 	);
 
+	it.each(['legend', 'choices'])(
+		'keeps translated names associated with radio values after DOM reordering (%s)',
+		async (part) => {
+			const element = document.createElement('form-multi-switch');
+			element.configure(configuration);
+			await connect(element);
+			const fieldset = element.querySelector('fieldset');
+			fieldset.append(fieldset.querySelector('label'));
+			await element.refresh();
+			const compact = element.querySelector('input[value="compact"]');
+			element.value = 'compact';
+			compact.focus();
+			const labels = ['Confortable', 'Compacte', 'Condensée'];
+			if (part === 'legend') element.label = 'Densité';
+			else
+				element.setAttribute(
+					'choices',
+					JSON.stringify(
+						choices.map((choice, index) => ({
+							...choice,
+							label: labels[index],
+						})),
+					),
+				);
+			await element.ready;
+			expect(element.querySelector('fieldset')).toBe(fieldset);
+			expect(element.querySelector('input[value="compact"]')).toBe(
+				compact,
+			);
+			expect(document.activeElement).toBe(compact);
+			expect(element.value).toBe('compact');
+			for (const [index, choice] of choices.entries()) {
+				const input = [...element.querySelectorAll('input')].find(
+					(input) => input.value === choice.value,
+				);
+				expect(input.labels[0].textContent).toBe(
+					part === 'legend' ? choice.label : labels[index],
+				);
+			}
+			expect(
+				[...element.querySelectorAll('input')].map(
+					(input) => input.value,
+				),
+			).toEqual(['compact', 'condensed', 'comfortable']);
+		},
+	);
+
+	it('preserves edited generated markup while translating configured choices', async () => {
+		const element = document.createElement('form-multi-switch');
+		element.configure(configuration);
+		await connect(element);
+		element.value = 'compact';
+		const compact = element.querySelector('input[value="compact"]');
+		compact.labels[0]
+			.querySelector('[data-multi-switch-label]')
+			.replaceWith(document.createTextNode('Edited compact label'));
+		element.querySelector('input[value="condensed"]').labels[0].remove();
+		const added = document.createElement('label');
+		added.innerHTML =
+			'<input type="radio" name="density" value="custom">Author-added choice';
+		element.querySelector('fieldset').append(added);
+		element.setAttribute(
+			'choices',
+			JSON.stringify(
+				choices.map((choice) => ({
+					...choice,
+					label: `${choice.label} translated`,
+				})),
+			),
+		);
+		await element.ready;
+		expect(element.querySelector('input[value="compact"]')).toBe(compact);
+		expect(compact.labels[0].textContent).toBe('Compact translated');
+		expect(added.textContent).toBe('Author-added choice');
+		expect(element.querySelector('input[value="condensed"]')).toBeNull();
+		expect(element.value).toBe('compact');
+	});
+
 	it('keeps explicit configure replacement and new reset defaults when only labels differ', async () => {
 		const form = document.createElement('form');
 		document.body.append(form);
