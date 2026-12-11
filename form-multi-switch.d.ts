@@ -47,7 +47,7 @@ export class FormMultiSwitchElement extends HTMLElement {
 	/** Authored radio name takes precedence; the setter configures generated controls only. */
 	get name(): string | null;
 	set name(value: string | null | undefined);
-	/** Authored legend takes precedence; the setter configures generated controls only. */
+	/** Authored legend takes precedence. Updating generated label text retains radios, selection and reset defaults. */
 	get label(): string | null;
 	set label(value: string | null | undefined);
 	get value(): string | null;

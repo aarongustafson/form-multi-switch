@@ -127,6 +127,15 @@ or `false`), not strings.
 If you translate the labels, give each choice an explicit value so changing
 the language doesn’t change what your form submits.
 
+For an existing generated group, changing `label` or the text labels in
+`choices` keeps the radios, selection, focus, and reset defaults when the group
+name, ordered values, and disabled-choice configuration stay the same.
+Labels match radio values, so reordering generated markup won’t swap names.
+Text changes still rerun setup and any behavior initializer, but don’t fire
+interaction events. Structural configuration changes rebuild the generated
+group; `configure()` deliberately replaces it and sets new reset defaults,
+even when you only change labels.
+
 Labels only support plain text, not
 HTML. If you’ve already supplied a `<fieldset>`, its markup takes precedence:
 the component ignores the `choices`, `name`, `label`, and `value` attributes.
