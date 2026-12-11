@@ -127,6 +127,15 @@ or `false`), not strings.
 If you translate the labels, give each choice an explicit value so changing
 the language doesn’t change what your form submits.
 
+For an existing generated group, changing `label` or the text labels in
+`choices` keeps the radios, selection, focus, and reset defaults when the group
+name, ordered values, and disabled-choice configuration stay the same.
+Labels match radio values, so reordering generated markup won’t swap names.
+Text changes still rerun setup and any behavior initializer, but don’t fire
+interaction events. Structural configuration changes rebuild the generated
+group; `configure()` deliberately replaces it and sets new reset defaults,
+even when you only change labels.
+
 Labels only support plain text, not
 HTML. If you’ve already supplied a `<fieldset>`, its markup takes precedence:
 the component ignores the `choices`, `name`, `label`, and `value` attributes.
@@ -316,10 +325,22 @@ control.addEventListener('form-multi-switch:change', (event) => {
 These events bubble, cross shadow boundaries, and aren’t cancelable. The radios
 still fire their native `input` and `change` events.
 
+All custom events dispatch from the component. Selection details contain a
+snapshot of the current `value`, tracked `previousValue`, and the triggering
+radio’s zero-based `index` in group order. `change` follows the native change
+event once selection styling is synchronized; equivalent values don’t emit.
+
 An `activate` event doesn’t promise that the selection changed: another listener
 can cancel the native click. Calling a radio’s `.click()` can also fire
 interaction events, but setting properties or resetting the form won’t.
 The custom interaction events start firing once the component is ready.
+
+`ready` follows successful setup and DOM/state updates, including refreshes,
+reconfiguration, and reconnection. Scheduled changes can share one setup attempt.
+`error` reports the thrown `error` and its `phase`: `configuration`, `module`,
+`initialization`, `enhancement`, or `cleanup`. Setup failures reject unfinished
+readiness and set `state` to `error`; cleanup failures are reported without necessarily
+changing state or a promise that has already settled.
 
 ## Behavior modules
 
@@ -391,6 +412,10 @@ You’ll find the same value in the element’s `data-multi-switch-state` attrib
 reconfiguring the group, changing `script`, refreshing, or reconnecting the
 element. If a new attempt replaces one in progress, the old promise rejects
 with an `AbortError`.
+
+Disconnecting doesn’t create a new readiness promise: a settled promise stays
+settled, while an unfinished attempt rejects. Reconnection creates a new
+attempt and promise.
 
 If something goes wrong, you’ll get an error event and a message in the console.
 Radios you’ve written stay usable without the segmented styling. Fixing invalid
@@ -602,6 +627,16 @@ properties, `:has()`, `:focus-visible`, and `clip-path`. It doesn’t include
 polyfills for older browsers.
 
 ## Development
+
+Browser CI uses the official Playwright image rather than downloading browser
+engines and system packages on each run. Keep its version in
+`.github/workflows/ci.yml` aligned with the locked Playwright packages;
+`test/browser-ci.test.js` checks that match and the suite/job timeout ordering.
+CI uses one worker with a 10-minute suite limit inside a 20-minute job.
+Failed tests retain traces in `test-results/`, uploaded as
+`browser-failure-evidence` for seven days. Inspect a downloaded trace with
+`npx playwright show-trace path/to/trace.zip`. Traces can include page and
+network data, so review their contents before sharing.
 
 Clone the repository and run:
 

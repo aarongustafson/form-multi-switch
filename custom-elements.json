@@ -24,12 +24,12 @@
 							"name": "label",
 							"fieldName": "label",
 							"type": { "text": "string" },
-							"description": "Generated legend text. Ignored when an authored fieldset supplies the group."
+							"description": "Generated legend text. Text-only updates retain native radios, selection, focus and reset defaults. Ignored when an authored fieldset supplies the group."
 						},
 						{
 							"name": "choices",
 							"type": { "text": "string" },
-							"description": "JSON array of labeled choices with optional value and disabled state. Ignored, without parsing, when an authored fieldset supplies the group."
+							"description": "JSON array of labeled choices with optional value and disabled state. Label-only changes retain radios and their live/reset state when the name, ordered values and disabled configuration are unchanged; configure() still replaces the group. Ignored, without parsing, when an authored fieldset supplies the group."
 						},
 						{
 							"name": "value",
@@ -78,7 +78,7 @@
 							"kind": "field",
 							"name": "label",
 							"type": { "text": "string | null" },
-							"description": "Authored legend text takes precedence over the component attribute. Assignments configure generated controls only."
+							"description": "Authored legend text takes precedence over the component attribute. Assignments configure generated controls only, retaining radios and live/reset state for text-only changes."
 						},
 						{
 							"kind": "field",
@@ -122,14 +122,15 @@
 							"type": {
 								"text": "'pending' | 'loading' | 'ready' | 'error'"
 							},
-							"default": "'pending'"
+							"default": "'pending'",
+							"description": "Current setup status, initially pending and pending again after disconnection. Loading means a behavior module or initializer is pending; ready means enhancement completed; setup failures set error."
 						},
 						{
 							"kind": "field",
 							"name": "ready",
 							"readonly": true,
 							"type": { "text": "Promise<void>" },
-							"description": "Readiness for the current attempt; superseded attempts reject with AbortError."
+							"description": "Promise<void> for the current setup attempt, resolved after committed DOM/state updates or rejected on setup failure. Superseding or disconnecting an unfinished attempt rejects with AbortError. Disconnection retains an already-settled promise; reconnecting creates a new attempt."
 						},
 						{
 							"kind": "method",
@@ -170,30 +171,30 @@
 						{
 							"name": "form-multi-switch:activate",
 							"type": {
-								"text": "CustomEvent<MultiSwitchSelectionDetail>"
+								"text": "CustomEvent<{ value: string | null; previousValue: string | null; index: number }>"
 							},
-							"description": "Native radio click activation, including repeated activation."
+							"description": "Dispatched on the host after synchronizing native-radio click state, including repeated activation; another native click listener may still cancel selection. Detail snapshots the current value, tracked previousValue and zero-based triggering radio index. Bubbles and composed; not cancelable. Disabled/read-only interactions and silent property updates do not emit."
 						},
 						{
 							"name": "form-multi-switch:change",
 							"type": {
-								"text": "CustomEvent<MultiSwitchSelectionDetail>"
+								"text": "CustomEvent<{ value: string | null; previousValue: string | null; index: number }>"
 							},
-							"description": "Native interaction changed the selection."
+							"description": "Dispatched on the host after a native radio change event changes the tracked selection and styling is synchronized. Detail snapshots current value, previousValue and zero-based triggering radio index. Bubbles and composed; not cancelable. No emission for equivalent values, initialization, property/configuration updates or form reset."
 						},
 						{
 							"name": "form-multi-switch:ready",
 							"type": {
 								"text": "CustomEvent<{ value: string | null }>"
 							},
-							"description": "Initialization succeeded."
+							"description": "Dispatched on the host after setup, styling/state updates and readiness resolution. Detail snapshots the current value. Emitted for successful initialization, refresh, reconfiguration and reconnection; scheduled changes can coalesce. Bubbles and composed; not cancelable."
 						},
 						{
 							"name": "form-multi-switch:error",
 							"type": {
-								"text": "CustomEvent<MultiSwitchErrorDetail>"
+								"text": "CustomEvent<{ error: unknown; phase: 'configuration' | 'module' | 'initialization' | 'enhancement' | 'cleanup' }>"
 							},
-							"description": "An operation failed; inspect error and phase."
+							"description": "Dispatched on the host for configuration, module, initialization or enhancement failure after setting error state and rejecting any unfinished readiness promise. Cleanup failures report phase cleanup without necessarily changing state; already-settled promises stay settled. Detail includes the thrown error and phase; errors also log to the console. Bubbles and composed; not cancelable."
 						}
 					],
 					"cssProperties": [
@@ -280,6 +281,20 @@
 				{
 					"kind": "custom-element-definition",
 					"name": "form-multi-switch",
+					"declaration": {
+						"name": "FormMultiSwitchElement",
+						"module": "form-multi-switch.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
+			"path": "index.js",
+			"exports": [
+				{
+					"kind": "js",
+					"name": "FormMultiSwitchElement",
 					"declaration": {
 						"name": "FormMultiSwitchElement",
 						"module": "form-multi-switch.js"

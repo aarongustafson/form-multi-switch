@@ -27,8 +27,10 @@ export interface MultiSwitchBehaviorModule {
 }
 
 export interface MultiSwitchSelectionDetail {
+	/** Current selection at dispatch time, not a live view. */
 	value: string | null;
 	previousValue: string | null;
+	/** Zero-based triggering radio index in the current group order. */
 	index: number;
 }
 
@@ -47,7 +49,7 @@ export class FormMultiSwitchElement extends HTMLElement {
 	/** Authored radio name takes precedence; the setter configures generated controls only. */
 	get name(): string | null;
 	set name(value: string | null | undefined);
-	/** Authored legend takes precedence; the setter configures generated controls only. */
+	/** Authored legend takes precedence. Updating generated label text retains radios, selection and reset defaults. */
 	get label(): string | null;
 	set label(value: string | null | undefined);
 	get value(): string | null;
@@ -59,7 +61,9 @@ export class FormMultiSwitchElement extends HTMLElement {
 	iconOnly: boolean;
 	get script(): string | null;
 	set script(value: string | null | undefined);
+	/** Initially pending; disconnection returns state to pending without changing native checked state. */
 	readonly state: MultiSwitchState;
+	/** Current attempt; unfinished superseded/disconnected attempts reject with AbortError. Read again after reconnecting. */
 	readonly ready: Promise<void>;
 	configure(configuration: MultiSwitchConfiguration): void;
 	/** Force reinitialization; ordinary markup changes are observed automatically. */
