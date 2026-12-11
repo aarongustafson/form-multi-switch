@@ -23,6 +23,36 @@
 				<a href="./index.html">All examples</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 		<main id="main" tabindex="-1">
 			<p
@@ -43,16 +73,18 @@
 			<div class="demo-section" id="manual-registration">
 				<h2>Import without automatic registration</h2>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML"
-					>
-						<pre
-							aria-label="Import without automatic registration code 1"
-							tabindex="0"
-						><code><mark>&lt;form-multi-switch&gt;</mark>
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								aria-label="Import without automatic registration code 1"
+								tabindex="0"
+							><code><mark>&lt;form-multi-switch&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Reading layout&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="layout"
@@ -66,36 +98,38 @@
 
 <mark>import { FormMultiSwitchElement } from '../form-multi-switch.js';</mark>
 <mark>customElements.define('form-multi-switch', FormMultiSwitchElement);</mark></code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<form-multi-switch>
-							<fieldset>
-								<legend>Reading layout</legend>
-								<label
-									><input
-										type="radio"
-										name="layout"
-										value="list"
-										checked
-									/>List</label
-								>
-								<label
-									><input
-										type="radio"
-										name="layout"
-										value="grid"
-									/>Grid</label
-								>
-								<label
-									><input
-										type="radio"
-										name="layout"
-										value="table"
-									/>Table</label
-								>
-							</fieldset>
-						</form-multi-switch>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<form-multi-switch>
+								<fieldset>
+									<legend>Reading layout</legend>
+									<label
+										><input
+											type="radio"
+											name="layout"
+											value="list"
+											checked
+										/>List</label
+									>
+									<label
+										><input
+											type="radio"
+											name="layout"
+											value="grid"
+										/>Grid</label
+									>
+									<label
+										><input
+											type="radio"
+											name="layout"
+											value="table"
+										/>Table</label
+									>
+								</fieldset>
+							</form-multi-switch>
+						</div>
+					</tabbed-interface>
 				</div>
 			</div>
 			<section id="esm-cdn-import">

@@ -45,6 +45,36 @@
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 		<main id="main" tabindex="-1">
 			<p
@@ -67,16 +97,18 @@
 						remain ordinary radios, with “Standard” selected.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Default styling example: Shipping choices code 1"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Default styling example: Shipping choices code 1"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Delivery speed&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="delivery"
@@ -87,36 +119,38 @@
       value="overnight"&gt;Overnight&lt;/label&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-multi-switch&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch id="delivery">
-								<fieldset>
-									<legend>Delivery speed</legend>
-									<label
-										><input
-											type="radio"
-											name="delivery"
-											value="standard"
-											checked
-										/>Standard</label
-									>
-									<label
-										><input
-											type="radio"
-											name="delivery"
-											value="express"
-										/>Express</label
-									>
-									<label
-										><input
-											type="radio"
-											name="delivery"
-											value="overnight"
-										/>Overnight</label
-									>
-								</fieldset>
-							</form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch id="delivery">
+									<fieldset>
+										<legend>Delivery speed</legend>
+										<label
+											><input
+												type="radio"
+												name="delivery"
+												value="standard"
+												checked
+											/>Standard</label
+										>
+										<label
+											><input
+												type="radio"
+												name="delivery"
+												value="express"
+											/>Express</label
+										>
+										<label
+											><input
+												type="radio"
+												name="delivery"
+												value="overnight"
+											/>Overnight</label
+										>
+									</fieldset>
+								</form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
@@ -130,16 +164,18 @@
 						native radios work before JavaScript loads, too.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Clothing sizes code 2"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Clothing sizes code 2"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;T-shirt size&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="shirt-size" value="S"&gt;S&lt;/label&gt;
@@ -148,42 +184,44 @@
     &lt;label&gt;&lt;input type="radio" name="shirt-size" value="XL"&gt;XL&lt;/label&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-multi-switch&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch id="clothing-sizes">
-								<fieldset>
-									<legend>T-shirt size</legend>
-									<label
-										><input
-											type="radio"
-											name="shirt-size"
-											value="S"
-										/>S</label
-									>
-									<label
-										><input
-											type="radio"
-											name="shirt-size"
-											value="M"
-										/>M</label
-									>
-									<label
-										><input
-											type="radio"
-											name="shirt-size"
-											value="L"
-										/>L</label
-									>
-									<label
-										><input
-											type="radio"
-											name="shirt-size"
-											value="XL"
-										/>XL</label
-									>
-								</fieldset>
-							</form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch id="clothing-sizes">
+									<fieldset>
+										<legend>T-shirt size</legend>
+										<label
+											><input
+												type="radio"
+												name="shirt-size"
+												value="S"
+											/>S</label
+										>
+										<label
+											><input
+												type="radio"
+												name="shirt-size"
+												value="M"
+											/>M</label
+										>
+										<label
+											><input
+												type="radio"
+												name="shirt-size"
+												value="L"
+											/>L</label
+										>
+										<label
+											><input
+												type="radio"
+												name="shirt-size"
+												value="XL"
+											/>XL</label
+										>
+									</fieldset>
+								</form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 				<div class="demo-section" id="shoe-size-grid">
@@ -196,16 +234,18 @@
 						horizontal padding keeps decimal sizes on one line.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Wrapping group: Shoe sizes code 3"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch class="size-grid"&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Wrapping group: Shoe sizes code 3"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch class="size-grid"&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Shoe size (US women’s)&lt;/legend&gt;
     &lt;ul&gt;
@@ -245,123 +285,125 @@
   transform: rotate(-35deg);
   pointer-events: none;
 }</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="shoe-sizes"
-								class="size-grid"
-							>
-								<fieldset>
-									<legend>Shoe size (US women’s)</legend>
-									<ul>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="6"
-												/>6</label
-											>
-										</li>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="6.5"
-												/>6.5</label
-											>
-										</li>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="7"
-												/>7</label
-											>
-										</li>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="7.5"
-												/>7.5</label
-											>
-										</li>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="8"
-												/>8</label
-											>
-										</li>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="8.5"
-													disabled
-												/>8.5<span
-													class="visually-hidden"
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch
+									id="shoe-sizes"
+									class="size-grid"
+								>
+									<fieldset>
+										<legend>Shoe size (US women’s)</legend>
+										<ul>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="6"
+													/>6</label
 												>
-													(unavailable)</span
-												></label
-											>
-										</li>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="9"
-												/>9</label
-											>
-										</li>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="9.5"
-												/>9.5</label
-											>
-										</li>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="10"
-												/>10</label
-											>
-										</li>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="10.5"
-												/>10.5</label
-											>
-										</li>
-										<li>
-											<label
-												><input
-													type="radio"
-													name="shoe-size"
-													value="11"
-												/>11</label
-											>
-										</li>
-									</ul>
-								</fieldset>
-							</form-multi-switch>
-						</div>
+											</li>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="6.5"
+													/>6.5</label
+												>
+											</li>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="7"
+													/>7</label
+												>
+											</li>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="7.5"
+													/>7.5</label
+												>
+											</li>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="8"
+													/>8</label
+												>
+											</li>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="8.5"
+														disabled
+													/>8.5<span
+														class="visually-hidden"
+													>
+														(unavailable)</span
+													></label
+												>
+											</li>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="9"
+													/>9</label
+												>
+											</li>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="9.5"
+													/>9.5</label
+												>
+											</li>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="10"
+													/>10</label
+												>
+											</li>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="10.5"
+													/>10.5</label
+												>
+											</li>
+											<li>
+												<label
+													><input
+														type="radio"
+														name="shoe-size"
+														value="11"
+													/>11</label
+												>
+											</li>
+										</ul>
+									</fieldset>
+								</form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
@@ -377,16 +419,18 @@
 						these attributes.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Generate a group from attributes code 4"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Generate a group from attributes code 4"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch
   name="billing"
   label="Billing frequency"
   choices='[
@@ -396,16 +440,18 @@
   ]'
   value="quarterly"
 &gt;</mark><mark>&lt;/form-multi-switch&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="billing"
-								name="billing"
-								label="Billing frequency"
-								choices='[{"label":"Monthly","value":"monthly"},{"label":"Quarterly","value":"quarterly"},{"label":"Annually","value":"annual"}]'
-								value="quarterly"
-							></form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch
+									id="billing"
+									name="billing"
+									label="Billing frequency"
+									choices='[{"label":"Monthly","value":"monthly"},{"label":"Quarterly","value":"quarterly"},{"label":"Annually","value":"annual"}]'
+									value="quarterly"
+								></form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 				<div class="demo-section" id="application-choices">
@@ -420,16 +466,18 @@
 						configured.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Pure JS example: Generate a multi-switch from application data code 5"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch id="js-density"&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Pure JS example: Generate a multi-switch from application data code 5"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch id="js-density"&gt;</mark>
 <mark>&lt;/form-multi-switch&gt;</mark>
 
 const control = document.querySelector('#js-density');
@@ -454,17 +502,23 @@ button.addEventListener('click', () => {
 &lt;button id="set-density" type="button" hidden&gt;
   Set “Compact” via the API
 &lt;/button&gt;</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="js-density"
-							></form-multi-switch>
-							<p>
-								<button id="set-density" type="button" hidden>
-									Set “Compact” via the API
-								</button>
-							</p>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch
+									id="js-density"
+								></form-multi-switch>
+								<p>
+									<button
+										id="set-density"
+										type="button"
+										hidden
+									>
+										Set “Compact” via the API
+									</button>
+								</p>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
@@ -488,16 +542,18 @@ button.addEventListener('click', () => {
 						below needs JavaScript.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Example: Selection required code 11"
-								tabindex="0"
-							><code>&lt;form id="required-form"&gt;
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Example: Selection required code 11"
+									tabindex="0"
+								><code>&lt;form id="required-form"&gt;
   <mark>&lt;form-multi-switch required&gt;</mark>
     &lt;fieldset&gt;
       &lt;legend&gt;Contact preference (required)&lt;/legend&gt;
@@ -523,44 +579,46 @@ form.addEventListener('submit', (event) => {
     Object.fromEntries(new FormData(form))
   );
 });</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form id="required-form">
-								<form-multi-switch id="required" required>
-									<fieldset>
-										<legend>
-											Contact preference (required)
-										</legend>
-										<label
-											><input
-												type="radio"
-												name="contact"
-												value="email"
-												required
-											/>Email</label
-										>
-										<label
-											><input
-												type="radio"
-												name="contact"
-												value="phone"
-												required
-											/>Phone</label
-										>
-									</fieldset>
-								</form-multi-switch>
-								<p>
-									<button type="submit">
-										Validate preference
-									</button>
-									<button type="reset">Reset form</button>
-								</p>
-								<output aria-live="polite"
-									>Choose a preference before
-									submitting.</output
-								>
-							</form>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form id="required-form">
+									<form-multi-switch id="required" required>
+										<fieldset>
+											<legend>
+												Contact preference (required)
+											</legend>
+											<label
+												><input
+													type="radio"
+													name="contact"
+													value="email"
+													required
+												/>Email</label
+											>
+											<label
+												><input
+													type="radio"
+													name="contact"
+													value="phone"
+													required
+												/>Phone</label
+											>
+										</fieldset>
+									</form-multi-switch>
+									<p>
+										<button type="submit">
+											Validate preference
+										</button>
+										<button type="reset">Reset form</button>
+									</p>
+									<output aria-live="polite"
+										>Choose a preference before
+										submitting.</output
+									>
+								</form>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 				<div class="demo-section" id="disabled-choice">
@@ -572,16 +630,18 @@ form.addEventListener('submit', (event) => {
 						prevents users from returning to it.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Example: Disabled choice code 12"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Example: Disabled choice code 12"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Export format&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="export"
@@ -592,37 +652,39 @@ form.addEventListener('submit', (event) => {
       value="pdf" <mark>disabled checked</mark>&gt;PDF&lt;/label&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-multi-switch&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch id="unavailable">
-								<fieldset>
-									<legend>Export format</legend>
-									<label
-										><input
-											type="radio"
-											name="export"
-											value="csv"
-										/>CSV</label
-									>
-									<label
-										><input
-											type="radio"
-											name="export"
-											value="json"
-										/>JSON</label
-									>
-									<label
-										><input
-											type="radio"
-											name="export"
-											value="pdf"
-											disabled
-											checked
-										/>PDF</label
-									>
-								</fieldset>
-							</form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch id="unavailable">
+									<fieldset>
+										<legend>Export format</legend>
+										<label
+											><input
+												type="radio"
+												name="export"
+												value="csv"
+											/>CSV</label
+										>
+										<label
+											><input
+												type="radio"
+												name="export"
+												value="json"
+											/>JSON</label
+										>
+										<label
+											><input
+												type="radio"
+												name="export"
+												value="pdf"
+												disabled
+												checked
+											/>PDF</label
+										>
+									</fieldset>
+								</form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 				<div class="demo-section" id="disabled-group">
@@ -635,16 +697,18 @@ form.addEventListener('submit', (event) => {
 						current value should remain enabled and submitted.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Example: Disabled group code 13"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Example: Disabled group code 13"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch&gt;</mark>
   &lt;fieldset <mark>disabled</mark>&gt;
     &lt;legend&gt;Unavailable archive formats&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="archive"
@@ -653,29 +717,33 @@ form.addEventListener('submit', (event) => {
       value="tar"&gt;TAR&lt;/label&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-multi-switch&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch id="disabled">
-								<fieldset disabled>
-									<legend>Unavailable archive formats</legend>
-									<label
-										><input
-											type="radio"
-											name="archive"
-											value="zip"
-											checked
-										/>ZIP</label
-									>
-									<label
-										><input
-											type="radio"
-											name="archive"
-											value="tar"
-										/>TAR</label
-									>
-								</fieldset>
-							</form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch id="disabled">
+									<fieldset disabled>
+										<legend>
+											Unavailable archive formats
+										</legend>
+										<label
+											><input
+												type="radio"
+												name="archive"
+												value="zip"
+												checked
+											/>ZIP</label
+										>
+										<label
+											><input
+												type="radio"
+												name="archive"
+												value="tar"
+											/>TAR</label
+										>
+									</fieldset>
+								</form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 				<div class="demo-section" id="read-only-group">
@@ -688,16 +756,18 @@ form.addEventListener('submit', (event) => {
 						restriction needs JavaScript.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Example: Read-only group code 14"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch readonly&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Example: Read-only group code 14"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch readonly&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Archive format&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="archive-readonly"
@@ -706,29 +776,31 @@ form.addEventListener('submit', (event) => {
       value="tar"&gt;TAR&lt;/label&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-multi-switch&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch id="readonly" readonly>
-								<fieldset>
-									<legend>Archive format</legend>
-									<label
-										><input
-											type="radio"
-											name="archive-readonly"
-											value="zip"
-											checked
-										/>ZIP</label
-									>
-									<label
-										><input
-											type="radio"
-											name="archive-readonly"
-											value="tar"
-										/>TAR</label
-									>
-								</fieldset>
-							</form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch id="readonly" readonly>
+									<fieldset>
+										<legend>Archive format</legend>
+										<label
+											><input
+												type="radio"
+												name="archive-readonly"
+												value="zip"
+												checked
+											/>ZIP</label
+										>
+										<label
+											><input
+												type="radio"
+												name="archive-readonly"
+												value="tar"
+											/>TAR</label
+										>
+									</fieldset>
+								</form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
@@ -744,16 +816,20 @@ form.addEventListener('submit', (event) => {
 						density choices.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Examples: French &amp; Arabic code 15"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch lang="fr"
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Exemple de densité en français"
+									lang="fr"
+									data-language="html"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch
   name="densite" label="Densité"
   choices='[
     {"label":"Aérée","value":"comfortable"},
@@ -762,37 +838,46 @@ form.addEventListener('submit', (event) => {
   ]'
   value="comfortable"
 &gt;</mark><mark>&lt;/form-multi-switch&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="translated"
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div
+								class="demo"
+								data-demo-label="Exemple interactif"
 								lang="fr"
-								name="densite"
-								label="Densité"
-								choices='[{"label":"Aérée","value":"comfortable"},{"label":"Compacte","value":"compact"},{"label":"Condensée","value":"condensed"}]'
-								value="comfortable"
-							></form-multi-switch>
-						</div>
+							>
+								<form-multi-switch
+									id="translated"
+									name="densite"
+									label="Densité"
+									choices='[{"label":"Aérée","value":"comfortable"},{"label":"Compacte","value":"compact"},{"label":"Condensée","value":"condensed"}]'
+									value="comfortable"
+								></form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 				<div class="demo-section" id="arabic-direction">
 					<h3>Use a right-to-left language</h3>
 					<p>
-						Set <code>lang</code> and <code>dir</code> on the group.
-						These authored Arabic labels remain available without
-						JavaScript.
+						Set <code>lang</code> on the surrounding content and
+						<code>dir</code> on the group. These authored Arabic
+						labels remain available without JavaScript.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Arabic direction code"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch dir="rtl" lang="ar" class="pill"&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="مثال على اتجاه الكتابة بالعربية"
+									lang="ar"
+									data-language="html"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch dir="rtl" class="pill"&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;حجم النص&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="text-size"
@@ -803,41 +888,46 @@ form.addEventListener('submit', (event) => {
       value="large"&gt;كبير&lt;/label&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-multi-switch&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="rtl"
-								dir="rtl"
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div
+								class="demo"
+								data-demo-label="مثال تفاعلي"
 								lang="ar"
-								class="pill"
 							>
-								<fieldset>
-									<legend>حجم النص</legend>
-									<label
-										><input
-											type="radio"
-											name="text-size"
-											value="small"
-										/>صغير</label
-									>
-									<label
-										><input
-											type="radio"
-											name="text-size"
-											value="medium"
-											checked
-										/>متوسط</label
-									>
-									<label
-										><input
-											type="radio"
-											name="text-size"
-											value="large"
-										/>كبير</label
-									>
-								</fieldset>
-							</form-multi-switch>
-						</div>
+								<form-multi-switch
+									id="rtl"
+									dir="rtl"
+									class="pill"
+								>
+									<fieldset>
+										<legend>حجم النص</legend>
+										<label
+											><input
+												type="radio"
+												name="text-size"
+												value="small"
+											/>صغير</label
+										>
+										<label
+											><input
+												type="radio"
+												name="text-size"
+												value="medium"
+												checked
+											/>متوسط</label
+										>
+										<label
+											><input
+												type="radio"
+												name="text-size"
+												value="large"
+											/>كبير</label
+										>
+									</fieldset>
+								</form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
@@ -860,16 +950,18 @@ form.addEventListener('submit', (event) => {
 						<code>&lt;script&gt;</code> element to load it.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Example: Switch between a list and a grid code 16"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch script="./view-behavior.js"&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Example: Switch between a list and a grid code 16"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch script="./view-behavior.js"&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Saved reports view&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="reports-view"
@@ -903,38 +995,40 @@ export function initialize(control, { signal }) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
 }</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="script-example"
-								script="./view-behavior.js"
-							>
-								<fieldset>
-									<legend>Saved reports view</legend>
-									<label
-										><input
-											type="radio"
-											name="reports-view"
-											value="list"
-											checked
-										/>List</label
-									>
-									<label
-										><input
-											type="radio"
-											name="reports-view"
-											value="grid"
-										/>Grid</label
-									>
-								</fieldset>
-							</form-multi-switch>
-							<ul data-view-preview>
-								<li>Weekly sales</li>
-								<li>Stock levels</li>
-								<li>Returns</li>
-								<li>Customer feedback</li>
-							</ul>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch
+									id="script-example"
+									script="./view-behavior.js"
+								>
+									<fieldset>
+										<legend>Saved reports view</legend>
+										<label
+											><input
+												type="radio"
+												name="reports-view"
+												value="list"
+												checked
+											/>List</label
+										>
+										<label
+											><input
+												type="radio"
+												name="reports-view"
+												value="grid"
+											/>Grid</label
+										>
+									</fieldset>
+								</form-multi-switch>
+								<ul data-view-preview>
+									<li>Weekly sales</li>
+									<li>Stock levels</li>
+									<li>Returns</li>
+									<li>Customer feedback</li>
+								</ul>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
@@ -952,16 +1046,18 @@ export function initialize(control, { signal }) {
 						setup fails or the control disconnects.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Example: Ordinary radios remain available while loading code 17"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch script="./density-behavior.js"&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Example: Ordinary radios remain available while loading code 17"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch script="./density-behavior.js"&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Preview spacing&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="preview-density"
@@ -990,41 +1086,43 @@ export function initialize(control, { signal }) {
   update();
   return () => { preview.style.lineHeight = original; };
 }</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="behavior"
-								script="./density-behavior.js"
-							>
-								<fieldset>
-									<legend>Preview spacing</legend>
-									<label
-										><input
-											type="radio"
-											name="preview-density"
-											value="comfortable"
-											checked
-										/>Comfortable</label
-									>
-									<label
-										><input
-											type="radio"
-											name="preview-density"
-											value="compact"
-										/>Compact</label
-									>
-								</fieldset>
-							</form-multi-switch>
-							<p data-status aria-live="polite">
-								The preview uses its original spacing until the
-								behavior is ready.
-							</p>
-							<ul data-preview>
-								<li>First saved report</li>
-								<li>Second saved report</li>
-								<li>Third saved report</li>
-							</ul>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch
+									id="behavior"
+									script="./density-behavior.js"
+								>
+									<fieldset>
+										<legend>Preview spacing</legend>
+										<label
+											><input
+												type="radio"
+												name="preview-density"
+												value="comfortable"
+												checked
+											/>Comfortable</label
+										>
+										<label
+											><input
+												type="radio"
+												name="preview-density"
+												value="compact"
+											/>Compact</label
+										>
+									</fieldset>
+								</form-multi-switch>
+								<p data-status aria-live="polite">
+									The preview uses its original spacing until
+									the behavior is ready.
+								</p>
+								<ul data-preview>
+									<li>First saved report</li>
+									<li>Second saved report</li>
+									<li>Third saved report</li>
+								</ul>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
@@ -1068,16 +1166,18 @@ export function initialize(control, { signal }) {
 						still come from the radios.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="javascript"
-							controls="copy"
-							data-label="JavaScript"
-						>
-							<pre
-								aria-label="Example: Interaction events from this page code 19"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch id="event-view"&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="javascript"
+								controls="copy"
+								data-label="JavaScript"
+							>
+								<pre
+									aria-label="Example: Interaction events from this page code 19"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch id="event-view"&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;View&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="event-view"
@@ -1099,31 +1199,37 @@ for (const name of ['activate', 'change']) {
     output.textContent = entries.join('\n');
   });</mark>
 }</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch id="event-view">
-								<fieldset>
-									<legend>View</legend>
-									<label
-										><input
-											type="radio"
-											name="event-view"
-											value="list"
-											checked
-										/>List</label
-									>
-									<label
-										><input
-											type="radio"
-											name="event-view"
-											value="grid"
-										/>Grid</label
-									>
-								</fieldset>
-							</form-multi-switch>
-							<pre id="event-log" role="log" aria-live="polite">
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch id="event-view">
+									<fieldset>
+										<legend>View</legend>
+										<label
+											><input
+												type="radio"
+												name="event-view"
+												value="list"
+												checked
+											/>List</label
+										>
+										<label
+											><input
+												type="radio"
+												name="event-view"
+												value="grid"
+											/>Grid</label
+										>
+									</fieldset>
+								</form-multi-switch>
+								<pre
+									id="event-log"
+									role="log"
+									aria-live="polite"
+								>
 Select a view to inspect its events.</pre>
-						</div>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
@@ -1139,16 +1245,18 @@ Select a view to inspect its events.</pre>
 						instead of the masked icons.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Appearance icons code"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch class="icons pill"
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Appearance icons code"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch class="icons pill"
   name="appearance" label="Appearance preview"
   choices='[
     {"label":"System","value":"system"},
@@ -1189,18 +1297,20 @@ Select a view to inspect its events.</pre>
     white-space: normal;
   }
 }</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="icons"
-								class="icons pill"
-								name="appearance"
-								label="Appearance preview"
-								choices='[{"label":"System","value":"system"},{"label":"Light","value":"light"},{"label":"Dark","value":"dark"}]'
-								value="system"
-								icon-only
-							></form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch
+									id="icons"
+									class="icons pill"
+									name="appearance"
+									label="Appearance preview"
+									choices='[{"label":"System","value":"system"},{"label":"Light","value":"light"},{"label":"Dark","value":"dark"}]'
+									value="system"
+									icon-only
+								></form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
@@ -1227,16 +1337,18 @@ Select a view to inspect its events.</pre>
 				<div class="demo-section" id="branded-pill">
 					<h3>Different colors and a pill outline</h3>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Branded pill code"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch class="branded pill"
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Branded pill code"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch class="branded pill"
   name="report-period" label="Report period"
   choices='[
     {"label":"Day","value":"day"},
@@ -1257,17 +1369,19 @@ Select a view to inspect its events.</pre>
   --multi-switch-selected-background: #173f63;
   --multi-switch-selected-color: #fff;
 }</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="branded"
-								class="branded pill"
-								name="report-period"
-								label="Report period"
-								choices='[{"label":"Day","value":"day"},{"label":"Week","value":"week"},{"label":"Month","value":"month"}]'
-								value="week"
-							></form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch
+									id="branded"
+									class="branded pill"
+									name="report-period"
+									label="Report period"
+									choices='[{"label":"Day","value":"day"},{"label":"Week","value":"week"},{"label":"Month","value":"month"}]'
+									value="week"
+								></form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 				<div class="demo-section" id="keyboard-focus-ring">
@@ -1295,16 +1409,18 @@ Select a view to inspect its events.</pre>
 						<code>auto</code> ring, so check its rendered contrast.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Custom keyboard focus code"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch class="custom-focus"&gt;</mark>
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Custom keyboard focus code"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch class="custom-focus"&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Result order&lt;/legend&gt;
     &lt;label&gt;&lt;input type="radio" name="result-order"
@@ -1321,54 +1437,58 @@ Select a view to inspect its events.</pre>
   --multi-switch-outline: var(--demo-focus-ring);
   --multi-switch-outline-offset: 4px;
 }</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="custom-focus"
-								class="custom-focus"
-							>
-								<fieldset>
-									<legend>Result order</legend>
-									<label
-										><input
-											type="radio"
-											name="result-order"
-											value="recommended"
-											checked
-										/>Recommended</label
-									>
-									<label
-										><input
-											type="radio"
-											name="result-order"
-											value="newest"
-										/>Newest</label
-									>
-									<label
-										><input
-											type="radio"
-											name="result-order"
-											value="oldest"
-										/>Oldest</label
-									>
-								</fieldset>
-							</form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch
+									id="custom-focus"
+									class="custom-focus"
+								>
+									<fieldset>
+										<legend>Result order</legend>
+										<label
+											><input
+												type="radio"
+												name="result-order"
+												value="recommended"
+												checked
+											/>Recommended</label
+										>
+										<label
+											><input
+												type="radio"
+												name="result-order"
+												value="newest"
+											/>Newest</label
+										>
+										<label
+											><input
+												type="radio"
+												name="result-order"
+												value="oldest"
+											/>Oldest</label
+										>
+									</fieldset>
+								</form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 				<div class="demo-section" id="underlined-selection">
 					<h3>Underlined instead of a filled segment</h3>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Underlined selection code"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch class="underline"
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Underlined selection code"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch class="underline"
   name="results" label="Show results"
   choices='[
     {"label":"All","value":"all"},
@@ -1394,17 +1514,19 @@ Select a view to inspect its events.</pre>
   box-shadow: none;
   font-weight: 700;
 }</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="underline"
-								class="underline"
-								name="results"
-								label="Show results"
-								choices='[{"label":"All","value":"all"},{"label":"Unread","value":"unread"},{"label":"Saved","value":"saved"}]'
-								value="unread"
-							></form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch
+									id="underline"
+									class="underline"
+									name="results"
+									label="Show results"
+									choices='[{"label":"All","value":"all"},{"label":"Unread","value":"unread"},{"label":"Saved","value":"saved"}]'
+									value="unread"
+								></form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 				<div class="demo-section" id="sliding-selection">
@@ -1416,16 +1538,18 @@ Select a view to inspect its events.</pre>
 						the selected choice also keeps an underline.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Sliding selection code"
-								tabindex="0"
-							><code><mark>&lt;form-multi-switch class="sliding-highlight"
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									aria-label="Sliding selection code"
+									tabindex="0"
+								><code><mark>&lt;form-multi-switch class="sliding-highlight"
   name="layout" label="Reading layout"
   choices='[
     {"label":"List","value":"list"},
@@ -1502,17 +1626,19 @@ Select a view to inspect its events.</pre>
     transition: none;
   }
 }</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<form-multi-switch
-								id="sliding-highlight"
-								class="sliding-highlight"
-								name="layout"
-								label="Reading layout"
-								choices='[{"label":"List","value":"list"},{"label":"Grid","value":"grid"},{"label":"Table","value":"table"}]'
-								value="grid"
-							></form-multi-switch>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<form-multi-switch
+									id="sliding-highlight"
+									class="sliding-highlight"
+									name="layout"
+									label="Reading layout"
+									choices='[{"label":"List","value":"list"},{"label":"Grid","value":"grid"},{"label":"Table","value":"table"}]'
+									value="grid"
+								></form-multi-switch>
+							</div>
+						</tabbed-interface>
 					</div>
 				</div>
 			</section>
