@@ -314,13 +314,10 @@ describe('demo examples', () => {
 				(input) => input.checked,
 			),
 		).toBe(true);
-		const displayed = document.createElement('template');
-		displayed.innerHTML = disabled
+		const displayed = disabled
 			.closest('.code-demo-pair')
 			.querySelector('code').textContent;
-		expect(
-			displayed.content.querySelector('input[value="zip"][checked]'),
-		).not.toBeNull();
+		expect(displayed).toMatch(/\bvalue="zip"\s+checked\b/);
 		const readOnly = demo.querySelector('#readonly');
 		expect(readOnly.hasAttribute('readonly')).toBe(true);
 		expect(readOnly.querySelector('input[value="zip"]').checked).toBe(true);
