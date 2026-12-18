@@ -1,0 +1,18 @@
+<p>
+	If a module cannot load or its initializer rejects, authored radios keep
+	their native appearance and behavior. The component rejects
+	<code>ready</code> and fires <code>form-multi-switch:error</code>; your
+	application supplies any visible, translated error message.
+</p>
+<p>
+	Fix the module URL or initializer, then call
+	<code>refresh()</code> to retry. Remove <code>script</code> to enhance the
+	radios without that behavior. Refresh reruns setup, but doesn’t bypass the
+	browser’s module cache or cancel an in-flight import. Read the new
+	<code>ready</code> promise after each attempt. See the
+	<a
+		href="https://github.com/aarongustafson/form-multi-switch/blob/main/README.md#behavior-modules"
+		>behavior module reference</a
+	>
+	for cancellation, cleanup, CSP, and CORS requirements.
+</p>

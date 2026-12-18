@@ -1,0 +1,32 @@
+{
+	"id": "view-interaction-events",
+	"title": "Observe a view selection",
+	"description": "index/view-interaction-events/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example: Interaction events from this page code 19",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/view-interaction-events/example.html",
+		"behavior": {
+			"file": "behavior.js",
+			"export": "mountEvents"
+		}
+	},
+	"sources": [
+		{
+			"file": "index/view-interaction-events/example.html",
+			"language": "html",
+			"include": ["L1-L16"]
+		},
+		{
+			"file": "behavior.js",
+			"language": "javascript",
+			"include": ["L58-L75"],
+			"highlight": ["L58-L75"]
+		}
+	],
+	"storybook": true
+}

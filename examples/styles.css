@@ -1,0 +1,220 @@
+form-multi-switch {
+	margin-block: 1rem;
+}
+
+#set-density {
+	font: inherit;
+	min-block-size: 2.75rem;
+	padding: 0.35em 0.8em;
+	cursor: pointer;
+}
+
+output {
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+.pill {
+	--multi-switch-radius: 999px;
+}
+
+.branded {
+	--multi-switch-border: #173f63;
+	--multi-switch-background: #eef4ff;
+	--multi-switch-color: #173f63;
+	--multi-switch-selected-background: #173f63;
+	--multi-switch-selected-color: #fff;
+}
+
+.custom-focus {
+	--demo-focus-ring: 4px dashed CanvasText;
+	--multi-switch-outline: var(--demo-focus-ring);
+	--multi-switch-outline-offset: 4px;
+}
+
+.underline {
+	--multi-switch-radius: 0;
+	--multi-switch-border: transparent;
+	--multi-switch-selected-background: Canvas;
+	--multi-switch-selected-color: CanvasText;
+}
+
+.underline [data-multi-switch-choice] {
+	border-block-end: 2px solid currentColor;
+}
+
+.underline [data-multi-switch-choice][data-selected] {
+	border-block-end: 4px solid currentColor;
+	box-shadow: none;
+	font-weight: 700;
+}
+
+.sliding-highlight [data-multi-switch-group] {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sliding-highlight [data-multi-switch-group] > legend {
+	grid-column: 1 / -1;
+}
+
+.sliding-highlight [data-multi-switch-group]::before {
+	grid-area: 2 / 1;
+	z-index: 0;
+	border-radius: var(--multi-switch-radius, 0.5rem);
+	box-sizing: border-box;
+	border: 2px solid var(--multi-switch-selected-color, CanvasText);
+	background: var(--multi-switch-selected-background, Canvas);
+	content: '';
+	transition: transform 300ms ease;
+}
+
+.sliding-highlight [data-multi-switch-choice] {
+	grid-row: 2;
+	z-index: 1;
+	margin: 0;
+	border-color: transparent;
+	background: transparent;
+	color: var(--multi-switch-color, CanvasText);
+	box-shadow: none;
+}
+
+.sliding-highlight [data-multi-switch-choice][data-selected] {
+	color: var(--multi-switch-selected-color, CanvasText);
+}
+
+.sliding-highlight [data-value='list'] {
+	grid-column: 1;
+}
+
+.sliding-highlight [data-value='grid'] {
+	grid-column: 2;
+}
+
+.sliding-highlight [data-value='table'] {
+	grid-column: 3;
+}
+
+.sliding-highlight
+	[data-multi-switch-group]:has([data-value='grid'][data-selected])::before {
+	transform: translateX(100%);
+}
+
+.sliding-highlight
+	[data-multi-switch-group]:has([data-value='table'][data-selected])::before {
+	transform: translateX(200%);
+}
+
+.sliding-highlight
+	[data-multi-switch-group]:dir(rtl):has(
+		[data-value='grid'][data-selected]
+	)::before {
+	transform: translateX(-100%);
+}
+
+.sliding-highlight
+	[data-multi-switch-group]:dir(rtl):has(
+		[data-value='table'][data-selected]
+	)::before {
+	transform: translateX(-200%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sliding-highlight [data-multi-switch-group]::before {
+		transition: none;
+	}
+}
+
+.icons [data-multi-switch-choice]::before {
+	content: '';
+	inline-size: 1.4em;
+	block-size: 1.4em;
+	background: currentColor;
+	mask: var(--choice-icon) center / contain no-repeat;
+}
+
+.icons [data-value='system'] {
+	--choice-icon: url('../examples/assets/monitor.svg');
+}
+
+.icons [data-value='light'] {
+	--choice-icon: url('../examples/assets/sun.svg');
+}
+
+.icons [data-value='dark'] {
+	--choice-icon: url('../examples/assets/moon.svg');
+}
+
+.size-grid {
+	--multi-switch-padding: 0.5em 0.25em;
+}
+
+.size-grid [data-multi-switch-group] {
+	display: block;
+}
+
+.size-grid ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(3.25rem, 1fr));
+	gap: 0.5rem;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.size-grid [data-multi-switch-choice] {
+	inline-size: 100%;
+	margin: 0;
+	border-radius: 0.4rem;
+}
+
+.size-grid [data-disabled]::after {
+	content: '';
+	position: absolute;
+	inset-inline-start: 0.25rem;
+	inset-block-start: 50%;
+	inline-size: calc(100% - 0.5rem);
+	border-block-start: 2px solid currentColor;
+	transform: rotate(-35deg);
+	pointer-events: none;
+}
+
+@media (forced-colors: active) {
+	.icons [data-multi-switch-choice]::before {
+		display: none;
+	}
+
+	.icons[icon-only] [data-multi-switch-label] {
+		position: static;
+		inline-size: auto;
+		block-size: auto;
+		margin: 0;
+		overflow: visible;
+		clip-path: none;
+		white-space: normal;
+	}
+}
+
+.visually-hidden {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+#event-log {
+	min-block-size: 8em;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+[data-view-preview][data-view='grid'] {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.5rem;
+}

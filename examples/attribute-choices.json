@@ -1,0 +1,22 @@
+{
+	"id": "attribute-choices",
+	"title": "Generate a group from attributes",
+	"description": "index/attribute-choices/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Generate a group from attributes code 4",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/attribute-choices/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/attribute-choices/example.html",
+			"language": "html",
+			"include": ["L1-L7"]
+		}
+	],
+	"storybook": true
+}

@@ -1,0 +1,28 @@
+<form id="required-form">
+	<form-multi-switch id="required" required="">
+		<fieldset>
+			<legend>Contact preference (required)</legend>
+			<label
+				><input
+					type="radio"
+					name="contact"
+					value="email"
+					required=""
+				/>Email</label
+			>
+			<label
+				><input
+					type="radio"
+					name="contact"
+					value="phone"
+					required=""
+				/>Phone</label
+			>
+		</fieldset>
+	</form-multi-switch>
+	<p>
+		<button type="submit">Validate preference</button>
+		<button type="reset">Reset form</button>
+	</p>
+	<output aria-live="polite">Choose a preference before submitting.</output>
+</form>

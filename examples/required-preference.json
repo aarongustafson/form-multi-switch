@@ -1,0 +1,31 @@
+{
+	"id": "required-preference",
+	"title": "Example: Selection required",
+	"description": "index/required-preference/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example: Selection required code 11",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/required-preference/example.html",
+		"behavior": {
+			"file": "behavior.js",
+			"export": "mountForm"
+		}
+	},
+	"sources": [
+		{
+			"file": "index/required-preference/example.html",
+			"language": "html"
+		},
+		{
+			"file": "behavior.js",
+			"language": "javascript",
+			"include": ["L42-L56"],
+			"highlight": ["L42-L56"]
+		}
+	],
+	"storybook": true
+}

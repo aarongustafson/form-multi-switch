@@ -1,0 +1,22 @@
+{
+	"id": "french-labels",
+	"title": "Translate labels without changing values",
+	"description": "index/french-labels/description.html",
+	"lang": "fr",
+	"dir": "ltr",
+	"labels": {
+		"code": "Exemple de densité en français",
+		"live": "Exemple interactif"
+	},
+	"live": {
+		"html": "index/french-labels/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/french-labels/example.html",
+			"language": "html",
+			"include": ["L1-L7"]
+		}
+	],
+	"storybook": true
+}

@@ -12,6 +12,7 @@
 		<header>
 			<p class="eyebrow">Web component / esm</p>
 			<h1>&lt;form-multi-switch&gt;</h1>
+
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/form-multi-switch/blob/main/README.md"
@@ -20,13 +21,14 @@
 				<a href="https://github.com/aarongustafson/form-multi-switch"
 					>View on GitHub</a
 				>
+
 				<a href="./index.html">All examples</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -38,7 +40,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -49,7 +51,7 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
@@ -62,16 +64,18 @@
 				data-loading-message="Loading optional code highlighting and Copy controls."
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
-				hidden
+				hidden=""
 			></p>
-
 			<p>
 				This example imports the local class module and registers the
 				element explicitly. The live preview does not use the CDN.
 				Without JavaScript, its authored radios still work.
 			</p>
-			<div class="demo-section" id="manual-registration">
+			<p><a href="./index.html">All examples</a></p>
+
+			<section class="demo-section" id="manual-registration">
 				<h2>Import without automatic registration</h2>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -82,22 +86,29 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Import without automatic registration code 1"
 								tabindex="0"
+								aria-label="Import without automatic registration code 1"
+								data-language="html"
 							><code><mark>&lt;form-multi-switch&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Reading layout&lt;/legend&gt;
-    &lt;label&gt;&lt;input type="radio" name="layout"
-      value="list" checked&gt;List&lt;/label&gt;
-    &lt;label&gt;&lt;input type="radio" name="layout"
-      value="grid"&gt;Grid&lt;/label&gt;
-    &lt;label&gt;&lt;input type="radio" name="layout"
-      value="table"&gt;Table&lt;/label&gt;
+    &lt;label
+      &gt;&lt;input
+        type=&quot;radio&quot;
+        name=&quot;layout&quot;
+        value=&quot;list&quot;
+        checked=&quot;&quot;
+      /&gt;List&lt;/label
+    &gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;layout&quot; value=&quot;grid&quot; /&gt;Grid&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;layout&quot; value=&quot;table&quot; /&gt;Table&lt;/label&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-multi-switch&gt;</mark>
 
-<mark>import { FormMultiSwitchElement } from '../form-multi-switch.js';</mark>
-<mark>customElements.define('form-multi-switch', FormMultiSwitchElement);</mark></code></pre>
+<mark>&lt;script type=&quot;module&quot;&gt;
+  import { FormMultiSwitchElement } from '../form-multi-switch.js';
+  customElements.define('form-multi-switch', FormMultiSwitchElement);
+&lt;/script&gt;</mark></code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
@@ -109,7 +120,7 @@
 											type="radio"
 											name="layout"
 											value="list"
-											checked
+											checked=""
 										/>List</label
 									>
 									<label
@@ -131,12 +142,12 @@
 						</div>
 					</tabbed-interface>
 				</div>
-			</div>
-			<section id="esm-cdn-import">
+			</section>
+			<section class="demo-section" id="esm-cdn-import">
 				<h2>Import a published version from esm.sh</h2>
 				<p>
 					On your own site, pin the CDN import and register the class.
-					This URL targets version <code>1.0.1</code>; verify that the
+					This URL targets version <code>1.1.0</code>; verify that the
 					version is published before using it. The local preview
 					above doesn’t establish CDN availability. The component
 					supplies its default styles.
@@ -155,7 +166,6 @@
 customElements.define('form-multi-switch', FormMultiSwitchElement);</mark></code></pre>
 				</micro-lighter>
 			</section>
-			<p><a href="./index.html">All examples</a></p>
 		</main>
 		<footer>
 			<p>
@@ -163,10 +173,12 @@ customElements.define('form-multi-switch', FormMultiSwitchElement);</mark></code
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
 			</p>
 		</footer>
+
 		<script type="module">
 			import { FormMultiSwitchElement } from '../form-multi-switch.js';
 			customElements.define('form-multi-switch', FormMultiSwitchElement);
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

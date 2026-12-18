@@ -1,0 +1,26 @@
+{
+	"id": "automatic-registration",
+	"title": "Import the guarded definition helper",
+	"description": "unpkg/automatic-registration/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Import the guarded definition helper code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "unpkg/automatic-registration/example.html"
+	},
+	"sources": [
+		{
+			"file": "unpkg/automatic-registration/example.html",
+			"language": "html",
+			"include": ["L1-L6"]
+		},
+		{
+			"file": "unpkg/registration.html",
+			"language": "html"
+		}
+	],
+	"storybook": false
+}

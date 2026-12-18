@@ -1,0 +1,22 @@
+{
+	"id": "shipping-choices",
+	"title": "Shipping choices",
+	"description": "index/shipping-choices/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Default styling example: Shipping choices code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/shipping-choices/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/shipping-choices/example.html",
+			"language": "html",
+			"include": ["L1-L27"]
+		}
+	],
+	"storybook": true
+}

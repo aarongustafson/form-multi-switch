@@ -1,0 +1,22 @@
+{
+	"id": "clothing-size-choices",
+	"title": "Clothing sizes",
+	"description": "index/clothing-size-choices/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Clothing sizes code 2",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/clothing-size-choices/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/clothing-size-choices/example.html",
+			"language": "html",
+			"include": ["L1-L9"]
+		}
+	],
+	"storybook": true
+}
