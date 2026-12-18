@@ -153,6 +153,11 @@ it('commits rebuilt examples and preserves version and tag pushes', () => {
 			'[commit]\n\tgpgSign = true\n[gpg]\n\tprogram = missing-fixture-signer\n',
 		);
 		vi.stubEnv('GIT_CONFIG_GLOBAL', developerConfig);
+		vi.stubEnv('GIT_CONFIG_COUNT', '2');
+		vi.stubEnv('GIT_CONFIG_KEY_0', 'commit.gpgSign');
+		vi.stubEnv('GIT_CONFIG_VALUE_0', 'true');
+		vi.stubEnv('GIT_CONFIG_KEY_1', 'gpg.program');
+		vi.stubEnv('GIT_CONFIG_VALUE_1', 'missing-fixture-signer');
 		for (const file of [
 			'package.json',
 			'scripts',
@@ -168,7 +173,11 @@ it('commits rebuilt examples and preserves version and tag pushes', () => {
 		const emptyConfig = join(remote, 'empty.gitconfig');
 		writeFileSync(emptyConfig, '');
 		const env = {
-			...process.env,
+			...Object.fromEntries(
+				Object.entries(process.env).filter(
+					([name]) => !name.toUpperCase().startsWith('GIT_'),
+				),
+			),
 			GIT_CONFIG_NOSYSTEM: '1',
 			GIT_CONFIG_GLOBAL: emptyConfig,
 		};
