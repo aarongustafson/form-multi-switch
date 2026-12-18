@@ -36,7 +36,16 @@ describe('demo examples', () => {
 		const first = demo.querySelector('form-multi-switch[script]');
 		expect(first?.id).toBe('script-example');
 		expect(intro.contains(first)).toBe(true);
-		const code = intro.querySelector('pre code').textContent;
+		const script = first.getAttribute('script');
+		const link = intro.querySelector('a[download="view-behavior.js"]');
+		expect(link?.getAttribute('href')).toBe(script);
+		expect(intro.querySelector('pre code').textContent).toContain(
+			`script="${script}"`,
+		);
+		const code = readFileSync(
+			resolve(directory, '../demo', script),
+			'utf8',
+		);
 		expect(code).toContain('export function initialize');
 		expect(code).toContain('form-multi-switch:change');
 		expect(code).toContain('{ signal }');
