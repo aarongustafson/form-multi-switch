@@ -19,19 +19,13 @@
 		{
 			"file": "index/application-choices/example.html",
 			"language": "html",
-			"include": [
-				"L1-L6"
-			]
+			"include": ["L1-L6"]
 		},
 		{
 			"file": "behavior.js",
 			"language": "javascript",
-			"include": [
-				"L1-L40"
-			],
-			"highlight": [
-				"L1-L40"
-			]
+			"include": ["L1-L40"],
+			"highlight": ["L1-L40"]
 		}
 	],
 	"storybook": true

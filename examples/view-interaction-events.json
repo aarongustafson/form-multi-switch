@@ -19,19 +19,13 @@
 		{
 			"file": "index/view-interaction-events/example.html",
 			"language": "html",
-			"include": [
-				"L1-L16"
-			]
+			"include": ["L1-L16"]
 		},
 		{
 			"file": "behavior.js",
 			"language": "javascript",
-			"include": [
-				"L58-L75"
-			],
-			"highlight": [
-				"L58-L75"
-			]
+			"include": ["L58-L75"],
+			"highlight": ["L58-L75"]
 		}
 	],
 	"storybook": true

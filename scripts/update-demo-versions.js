@@ -13,16 +13,18 @@ const packageJson = JSON.parse(
 const version = packageJson.version;
 const packageName = packageJson.name;
 
-// Update authored registration before rebuilding the static pages.
-const esmPath = join(rootDir, 'examples', 'esm', 'registration.html');
-let esmContent = readFileSync(esmPath, 'utf-8');
-
-// Replace version in the esm.sh URL
-esmContent = esmContent.replace(
-	new RegExp(`${packageName}@[\\d.]+\\/`, 'g'),
-	`${packageName}@${version}/`,
-);
-
-writeFileSync(esmPath, esmContent, 'utf-8');
-
-console.log(`✓ Updated examples/esm/registration.html to version ${version}`);
+for (const name of ['esm', 'unpkg']) {
+	const file = `examples/${name}/${name}-cdn-import.html`;
+	const path = join(rootDir, file);
+	const content = readFileSync(path, 'utf-8')
+		.replace(
+			new RegExp(`${packageName}@[\\d.]+\\/`, 'g'),
+			`${packageName}@${version}/`,
+		)
+		.replace(
+			/(targets version\s*<code>)[\d.]+(<\/code>)/,
+			(_match, before, after) => `${before}${version}${after}`,
+		);
+	writeFileSync(path, content, 'utf-8');
+	console.log(`✓ Updated ${file} to version ${version}`);
+}

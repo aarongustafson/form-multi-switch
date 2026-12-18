@@ -28,9 +28,11 @@ exclusions and import behavior modules through their resolved `behaviorPath`,
 not the catalog’s source text. The catalog describes examples; the
 Custom Elements Manifest remains the API reference.
 
-The version hook updates authored registration and rebuilds and stages every
-compiler output. Do not edit generated pages or assets, remove the release
-hooks, or publish a catalog without its declared behavior and icon closure.
+The registration pages keep local working previews separate from their displayed,
+pinned CDN imports. The version hook updates those authored CDN imports and their
+version notes, then rebuilds and stages every compiler output. Do not edit
+generated pages or assets, remove the release hooks, or publish a catalog without
+its declared behavior and icon closure.
 
 For shared layout, tabs, highlighting, and test ownership, read the
 [demo guide](../demo/README.md).

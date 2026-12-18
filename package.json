@@ -81,7 +81,7 @@
 		"format:eslint": "eslint . --fix",
 		"lint:prettier": "prettier \"**/*.{js,ts,css,html,md}\" --check --ignore-path .gitignore",
 		"format:prettier": "prettier \"**/*.{js,ts,css,html,md}\" --write --ignore-path .gitignore",
-		"version": "node scripts/update-demo-versions.js && npm run examples:build -- --stage && git add examples/esm/registration.html",
+		"version": "node scripts/update-demo-versions.js && npm run examples:build -- --stage && git add examples/esm/esm-cdn-import.html examples/unpkg/unpkg-cdn-import.html",
 		"postversion": "git push --follow-tags"
 	},
 	"devDependencies": {

@@ -145,6 +145,18 @@ it('commits rebuilt examples and preserves version and tag pushes', () => {
 		const version = JSON.parse(
 			readFileSync(join(fixture, 'package.json'), 'utf8'),
 		).version;
+		for (const name of ['esm', 'unpkg']) {
+			const pin = `@aarongustafson/form-multi-switch@${version}/`;
+			expect(
+				readFileSync(join(fixture, `demo/${name}.html`), 'utf8'),
+			).toContain(pin);
+			const authored = git(
+				'show',
+				`HEAD:examples/${name}/${name}-cdn-import.html`,
+			);
+			expect(authored).toContain(pin);
+			expect(authored).toContain(`<code>${version}</code>`);
+		}
 		expect(
 			JSON.parse(
 				readFileSync(join(fixture, 'examples/catalog.json'), 'utf8'),
