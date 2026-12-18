@@ -1,9 +1,15 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, mkdtempSync, cpSync, rmSync } from 'node:fs';
+import {
+	readFileSync,
+	writeFileSync,
+	mkdtempSync,
+	cpSync,
+	rmSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { mountDensity, mountEvents } from '../examples/behavior.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -141,6 +147,12 @@ it('commits rebuilt examples and preserves version and tag pushes', () => {
 	const fixture = mkdtempSync(join(root, '.release-fixture-'));
 	const remote = mkdtempSync(join(tmpdir(), 'switch-release-origin-'));
 	try {
+		const developerConfig = join(remote, 'developer.gitconfig');
+		writeFileSync(
+			developerConfig,
+			'[commit]\n\tgpgSign = true\n[gpg]\n\tprogram = missing-fixture-signer\n',
+		);
+		vi.stubEnv('GIT_CONFIG_GLOBAL', developerConfig);
 		for (const file of [
 			'package.json',
 			'scripts',
@@ -153,21 +165,30 @@ it('commits rebuilt examples and preserves version and tag pushes', () => {
 			cpSync(join(root, file), join(fixture, file), { recursive: true });
 		const pkg = JSON.parse(read('package.json'));
 		expect(pkg.scripts.postversion).toBe('git push --follow-tags');
+		const emptyConfig = join(remote, 'empty.gitconfig');
+		writeFileSync(emptyConfig, '');
+		const env = {
+			...process.env,
+			GIT_CONFIG_NOSYSTEM: '1',
+			GIT_CONFIG_GLOBAL: emptyConfig,
+		};
 		const git = (...args) =>
-			execFileSync('git', args, { cwd: fixture, encoding: 'utf8' });
+			execFileSync('git', args, { cwd: fixture, encoding: 'utf8', env });
 		git('init', '--quiet', '--initial-branch=main');
 		git('config', 'user.name', 'Release test');
 		git('config', 'user.email', 'release@example.test');
-		execFileSync('git', ['init', '--bare', '--quiet', remote]);
+		execFileSync('git', ['init', '--bare', '--quiet', remote], { env });
 		git('remote', 'add', 'origin', remote);
 		git('add', '.');
 		git('commit', '--quiet', '-m', 'Initial fixture');
 		git('push', '--quiet', '--set-upstream', 'origin', 'main');
 		execFileSync('npm', ['version', `${pkg.version}-rc.1+build.2`], {
 			cwd: fixture,
+			env,
 		});
 		execFileSync('npm', ['version', 'patch'], {
 			cwd: fixture,
+			env,
 		});
 		for (const file of [
 			'examples/catalog.json',
@@ -207,6 +228,7 @@ it('commits rebuilt examples and preserves version and tag pushes', () => {
 				['--git-dir', remote, 'rev-parse', 'refs/heads/main'],
 				{
 					encoding: 'utf8',
+					env,
 				},
 			),
 		).toBe(git('rev-parse', 'HEAD'));
@@ -216,10 +238,12 @@ it('commits rebuilt examples and preserves version and tag pushes', () => {
 				['--git-dir', remote, 'rev-parse', `refs/tags/v${version}^{}`],
 				{
 					encoding: 'utf8',
+					env,
 				},
 			),
 		).toBe(git('rev-parse', 'HEAD'));
 	} finally {
+		vi.unstubAllEnvs();
 		rmSync(fixture, { recursive: true, force: true });
 		rmSync(remote, { recursive: true, force: true });
 	}
