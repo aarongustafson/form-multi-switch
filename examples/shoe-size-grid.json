@@ -1,0 +1,34 @@
+{
+	"id": "shoe-size-grid",
+	"title": "Wrapping group: Shoe sizes",
+	"description": "index/shoe-size-grid/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Wrapping group: Shoe sizes code 3",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/shoe-size-grid/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/shoe-size-grid/example.html",
+			"language": "html",
+			"include": ["L1-L85"]
+		},
+		{
+			"file": "styles.css",
+			"language": "css",
+			"include": [
+				"L147-L150",
+				"L151-L154",
+				"L155-L163",
+				"L164-L169",
+				"L170-L180",
+				"L197-L208"
+			]
+		}
+	],
+	"storybook": true
+}

@@ -1,0 +1,36 @@
+<form-multi-switch
+	id="behavior"
+	script="../examples/assets/density-behavior.js"
+>
+	<fieldset>
+		<legend>Preview spacing</legend>
+		<label
+			><input
+				type="radio"
+				name="preview-density"
+				value="comfortable"
+				checked=""
+			/>Comfortable</label
+		>
+		<label
+			><input
+				type="radio"
+				name="preview-density"
+				value="compact"
+			/>Compact</label
+		>
+	</fieldset>
+</form-multi-switch>
+<p
+	data-status=""
+	aria-live="polite"
+	data-ready-message="The preview behavior is ready."
+	data-error-message="The preview behavior could not load. You can still select an ordinary radio."
+>
+	The preview uses its original spacing until the behavior is ready.
+</p>
+<ul data-preview="">
+	<li>First saved report</li>
+	<li>Second saved report</li>
+	<li>Third saved report</li>
+</ul>

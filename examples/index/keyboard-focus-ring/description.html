@@ -1,0 +1,19 @@
+<p>
+	Set <code>--multi-switch-outline</code> for the whole focus ring and
+	<code>--multi-switch-outline-offset</code> for its distance from the
+	segment. The radio keeps focus; the component draws the ring on its label
+	when the radio matches <code>:focus-visible</code>. No extra label selector
+	or tab stop is needed.
+</p>
+<p>
+	These properties work with wrapping and separate labels, including in forced
+	colors. You can share a custom property with your site’s focus rule, as
+	shown here. Use Tab to reach the group and arrow keys to change its
+	selection.
+</p>
+<p>
+	For a browser-styled ring, set
+	<code>--multi-switch-outline: auto CanvasText</code>. Browsers may use their
+	own painted color for an <code>auto</code> ring, so check its rendered
+	contrast.
+</p>

@@ -1,0 +1,170 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-multi-switch",
+	"component": {
+		"package": "@aarongustafson/form-multi-switch",
+		"tagName": "form-multi-switch",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-multi-switch.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css"],
+	"assets": [
+		{
+			"file": "behaviors/view-behavior.js",
+			"output": "examples/assets/view-behavior.js"
+		},
+		{
+			"file": "behaviors/density-behavior.js",
+			"output": "examples/assets/density-behavior.js"
+		},
+		{
+			"file": "icons/monitor.svg",
+			"output": "examples/assets/monitor.svg"
+		},
+		{
+			"file": "icons/sun.svg",
+			"output": "examples/assets/sun.svg"
+		},
+		{
+			"file": "icons/moon.svg",
+			"output": "examples/assets/moon.svg"
+		}
+	],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "<form-multi-switch> Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "index/introduction.html",
+			"notice": "index/notice.html",
+			"registration": "index/registration.html",
+			"sections": [
+				{
+					"id": "authored-radios",
+					"title": "Enhance your existing radios",
+					"description": "index/authored-radios.html",
+					"examples": ["shipping-choices.json"]
+				},
+				{
+					"id": "size-choices",
+					"title": "Multiple choice: Choose a size",
+					"description": "index/size-choices.html",
+					"examples": [
+						"clothing-size-choices.json",
+						"shoe-size-grid.json"
+					]
+				},
+				{
+					"id": "generated-choices",
+					"title": "Create choices that need JavaScript",
+					"description": "index/generated-choices.html",
+					"examples": [
+						"attribute-choices.json",
+						"application-choices.json"
+					]
+				},
+				{
+					"id": "native-forms",
+					"title": "Plays well with native form behavior",
+					"description": "index/native-forms.html",
+					"examples": [
+						"required-preference.json",
+						"disabled-choice.json",
+						"disabled-group.json",
+						"read-only-group.json"
+					]
+				},
+				{
+					"id": "labels-and-languages",
+					"title": "Other languages (and directions)",
+					"description": "index/labels-and-languages.html",
+					"examples": ["french-labels.json", "arabic-direction.json"]
+				},
+				{
+					"id": "script-loading",
+					"title": "Connect a behavior module",
+					"description": "index/script-loading.html",
+					"examples": ["saved-reports-view.json"]
+				},
+				{
+					"id": "preview-spacing",
+					"title": "Adjust the spacing of a preview",
+					"description": "index/preview-spacing.html",
+					"examples": ["report-density.json"]
+				},
+				{
+					"id": "failure",
+					"title": "Recover when a behavior cannot load",
+					"description": "index/failure.html",
+					"examples": []
+				},
+				{
+					"id": "interaction-events",
+					"title": "Inspect interaction events",
+					"description": "index/interaction-events.html",
+					"examples": ["view-interaction-events.json"]
+				},
+				{
+					"id": "icon-choices",
+					"title": "Prefer icons?",
+					"description": "index/icon-choices.html",
+					"examples": ["appearance-icons.json"]
+				},
+				{
+					"id": "restyling",
+					"title": "Adapt the design to your use case",
+					"description": "index/restyling.html",
+					"examples": [
+						"branded-pill.json",
+						"keyboard-focus-ring.json",
+						"underlined-selection.json",
+						"sliding-selection.json"
+					]
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "form-multi-switch: manual registration",
+			"eyebrow": "Web component / esm",
+			"introduction": "esm/introduction.html",
+			"notice": "esm/notice.html",
+			"registration": "esm/registration.html",
+			"sections": [
+				{
+					"example": "manual-registration.json"
+				},
+				{
+					"id": "esm-cdn-import",
+					"title": "Import a published version from esm.sh",
+					"description": "esm/esm-cdn-import.html",
+					"examples": []
+				}
+			]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "form-multi-switch: automatic registration",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "unpkg/introduction.html",
+			"notice": "unpkg/notice.html",
+			"registration": "unpkg/registration.html",
+			"sections": [
+				{
+					"example": "automatic-registration.json"
+				},
+				{
+					"id": "unpkg-cdn-import",
+					"title": "Import a published version from unpkg",
+					"description": "unpkg/unpkg-cdn-import.html",
+					"examples": []
+				}
+			]
+		}
+	]
+}

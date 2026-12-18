@@ -1,0 +1,22 @@
+{
+	"id": "disabled-choice",
+	"title": "Example: Disabled choice",
+	"description": "index/disabled-choice/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example: Disabled choice code 12",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/disabled-choice/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/disabled-choice/example.html",
+			"language": "html",
+			"include": ["L1-L16"]
+		}
+	],
+	"storybook": true
+}

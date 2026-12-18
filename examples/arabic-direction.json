@@ -1,0 +1,22 @@
+{
+	"id": "arabic-direction",
+	"title": "Use a right-to-left language",
+	"description": "index/arabic-direction/description.html",
+	"lang": "ar",
+	"dir": "rtl",
+	"labels": {
+		"code": "مثال على اتجاه الكتابة بالعربية",
+		"live": "مثال تفاعلي"
+	},
+	"live": {
+		"html": "index/arabic-direction/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/arabic-direction/example.html",
+			"language": "html",
+			"include": ["L1-L15"]
+		}
+	],
+	"storybook": true
+}

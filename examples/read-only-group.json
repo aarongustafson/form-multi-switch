@@ -1,0 +1,22 @@
+{
+	"id": "read-only-group",
+	"title": "Example: Read-only group",
+	"description": "index/read-only-group/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example: Read-only group code 14",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/read-only-group/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/read-only-group/example.html",
+			"language": "html",
+			"include": ["L1-L20"]
+		}
+	],
+	"storybook": true
+}

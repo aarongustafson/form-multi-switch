@@ -35,7 +35,7 @@ describe('demo examples', () => {
 		expect(intro).not.toBeNull();
 		const first = demo.querySelector('form-multi-switch[script]');
 		expect(first?.id).toBe('script-example');
-		expect(first?.closest('section')).toBe(intro);
+		expect(intro.contains(first)).toBe(true);
 		const code = intro.querySelector('pre code').textContent;
 		expect(code).toContain('export function initialize');
 		expect(code).toContain('form-multi-switch:change');
@@ -43,7 +43,8 @@ describe('demo examples', () => {
 	});
 
 	it('updates the script example and releases its listener and preview state', async () => {
-		const { initialize } = await import('../demo/view-behavior.js');
+		const { initialize } =
+			await import('../examples/behaviors/view-behavior.js');
 		const wrapper = document.createElement('div');
 		wrapper.innerHTML = `<form-multi-switch><fieldset><legend>View</legend>
 			<label><input type="radio" name="view" value="list" checked>List</label>
@@ -142,6 +143,10 @@ describe('demo examples', () => {
 		const sections = [...demo.querySelectorAll('.demo-section')];
 		expect(sections.length).toBeGreaterThanOrEqual(10);
 		for (const section of sections) {
+			if (section.id === 'failure') {
+				expect(section.querySelector('form-multi-switch')).toBeNull();
+				continue;
+			}
 			const pair = section.querySelector('.code-demo-pair');
 			expect(pair, section.textContent).not.toBeNull();
 			const host = pair.querySelector(
@@ -309,10 +314,13 @@ describe('demo examples', () => {
 				(input) => input.checked,
 			),
 		).toBe(true);
+		const displayed = document.createElement('template');
+		displayed.innerHTML = disabled
+			.closest('.code-demo-pair')
+			.querySelector('code').textContent;
 		expect(
-			disabled.closest('.code-demo-pair').querySelector('code')
-				.textContent,
-		).toContain('value="zip" checked');
+			displayed.content.querySelector('input[value="zip"][checked]'),
+		).not.toBeNull();
 		const readOnly = demo.querySelector('#readonly');
 		expect(readOnly.hasAttribute('readonly')).toBe(true);
 		expect(readOnly.querySelector('input[value="zip"]').checked).toBe(true);

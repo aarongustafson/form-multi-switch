@@ -1,0 +1,31 @@
+{
+	"id": "saved-reports-view",
+	"title": "Example: Switch between a list and a grid",
+	"description": "index/saved-reports-view/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example: Switch between a list and a grid code 16",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/saved-reports-view/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/saved-reports-view/example.html",
+			"language": "html",
+			"include": ["L1-L25"]
+		},
+		{
+			"file": "behaviors/view-behavior.js",
+			"language": "javascript"
+		},
+		{
+			"file": "styles.css",
+			"language": "css",
+			"include": ["L215-L220"]
+		}
+	],
+	"storybook": true
+}

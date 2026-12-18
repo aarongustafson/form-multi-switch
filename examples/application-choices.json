@@ -1,0 +1,38 @@
+{
+	"id": "application-choices",
+	"title": "Create choices from application data",
+	"description": "index/application-choices/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Pure JS example: Generate a multi-switch from application data code 5",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/application-choices/example.html",
+		"behavior": {
+			"file": "behavior.js",
+			"export": "mountDensity"
+		}
+	},
+	"sources": [
+		{
+			"file": "index/application-choices/example.html",
+			"language": "html",
+			"include": [
+				"L1-L6"
+			]
+		},
+		{
+			"file": "behavior.js",
+			"language": "javascript",
+			"include": [
+				"L1-L40"
+			],
+			"highlight": [
+				"L1-L40"
+			]
+		}
+	],
+	"storybook": true
+}

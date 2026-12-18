@@ -1,0 +1,27 @@
+{
+	"id": "branded-pill",
+	"title": "Different colors and a pill outline",
+	"description": "index/branded-pill/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Branded pill code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/branded-pill/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/branded-pill/example.html",
+			"language": "html",
+			"include": ["L1-L8"]
+		},
+		{
+			"file": "styles.css",
+			"language": "css",
+			"include": ["L16-L19", "L20-L27"]
+		}
+	],
+	"storybook": true
+}

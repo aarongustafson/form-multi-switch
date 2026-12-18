@@ -1,0 +1,22 @@
+{
+	"id": "disabled-group",
+	"title": "Example: Disabled group",
+	"description": "index/disabled-group/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example: Disabled group code 13",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/disabled-group/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/disabled-group/example.html",
+			"language": "html",
+			"include": ["L1-L14"]
+		}
+	],
+	"storybook": true
+}

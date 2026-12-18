@@ -1,0 +1,27 @@
+{
+	"id": "keyboard-focus-ring",
+	"title": "Customize the keyboard focus ring",
+	"description": "index/keyboard-focus-ring/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Custom keyboard focus code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/keyboard-focus-ring/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/keyboard-focus-ring/example.html",
+			"language": "html",
+			"include": ["L1-L27"]
+		},
+		{
+			"file": "styles.css",
+			"language": "css",
+			"include": ["L28-L33"]
+		}
+	],
+	"storybook": true
+}

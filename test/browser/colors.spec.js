@@ -14,13 +14,14 @@ const paths = [
 	'demo/styles.css',
 	'demo/demo-shell.css',
 	'demo/code-examples.js',
-	'demo/demo.js',
-	'demo/view-behavior.js',
-	'demo/density-behavior.js',
+	'demo/example-behaviors.js',
+	'examples/behavior.js',
+	'examples/assets/view-behavior.js',
+	'examples/assets/density-behavior.js',
 	'demo/failing-behavior.js',
-	'demo/monitor.svg',
-	'demo/sun.svg',
-	'demo/moon.svg',
+	'examples/assets/monitor.svg',
+	'examples/assets/sun.svg',
+	'examples/assets/moon.svg',
 ];
 const files = new Map(
 	await Promise.all(

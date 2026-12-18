@@ -1,0 +1,30 @@
+{
+	"id": "report-density",
+	"title": "Comfortable and compact report spacing",
+	"description": "index/report-density/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Example: Ordinary radios remain available while loading code 17",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/report-density/example.html",
+		"behavior": {
+			"file": "behavior.js",
+			"export": "mountStatus"
+		}
+	},
+	"sources": [
+		{
+			"file": "index/report-density/example.html",
+			"language": "html",
+			"include": ["L1-L36"]
+		},
+		{
+			"file": "behaviors/density-behavior.js",
+			"language": "javascript"
+		}
+	],
+	"storybook": true
+}

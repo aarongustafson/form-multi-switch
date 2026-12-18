@@ -1,0 +1,27 @@
+{
+	"id": "underlined-selection",
+	"title": "Underlined instead of a filled segment",
+	"description": "index/underlined-selection/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Underlined selection code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "index/underlined-selection/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/underlined-selection/example.html",
+			"language": "html",
+			"include": ["L1-L8"]
+		},
+		{
+			"file": "styles.css",
+			"language": "css",
+			"include": ["L34-L40", "L41-L44", "L45-L50"]
+		}
+	],
+	"storybook": true
+}

@@ -9,7 +9,11 @@ test.beforeEach(async ({ page }) => {
 			url.pathname === '/demo/'
 				? 'demo/index.html'
 				: url.pathname.slice(1);
-		if (!/^(demo\/[\w.-]+|define\.js|form-multi-switch\.js)$/.test(path)) {
+		if (
+			!/^(demo\/[\w.-]+|examples\/(?:assets\/)?[\w.-]+\.js|define\.js|form-multi-switch\.js|index\.js)$/.test(
+				path,
+			)
+		) {
 			return route.abort();
 		}
 		try {
@@ -136,7 +140,7 @@ test('a failed behavior keeps native choices usable and recovers with a correcte
 	);
 	await control.evaluate(async (element) => {
 		await element.refresh().catch(() => {});
-		element.script = './density-behavior.js?corrected';
+		element.script = '../examples/assets/density-behavior.js?corrected';
 		await element.ready;
 	});
 	await expect(control).toHaveAttribute('data-multi-switch-state', 'ready');

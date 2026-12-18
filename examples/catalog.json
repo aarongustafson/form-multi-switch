@@ -1,0 +1,647 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-multi-switch",
+	"component": {
+		"package": "@aarongustafson/form-multi-switch",
+		"tagName": "form-multi-switch",
+		"registrationExport": "./define.js",
+		"version": "1.1.0"
+	},
+	"styles": "form-multi-switch {\n\tmargin-block: 1rem;\n}\n\n#set-density {\n\tfont: inherit;\n\tmin-block-size: 2.75rem;\n\tpadding: 0.35em 0.8em;\n\tcursor: pointer;\n}\n\noutput {\n\tdisplay: block;\n\toverflow-wrap: anywhere;\n}\n\n.pill {\n\t--multi-switch-radius: 999px;\n}\n\n.branded {\n\t--multi-switch-border: #173f63;\n\t--multi-switch-background: #eef4ff;\n\t--multi-switch-color: #173f63;\n\t--multi-switch-selected-background: #173f63;\n\t--multi-switch-selected-color: #fff;\n}\n\n.custom-focus {\n\t--demo-focus-ring: 4px dashed CanvasText;\n\t--multi-switch-outline: var(--demo-focus-ring);\n\t--multi-switch-outline-offset: 4px;\n}\n\n.underline {\n\t--multi-switch-radius: 0;\n\t--multi-switch-border: transparent;\n\t--multi-switch-selected-background: Canvas;\n\t--multi-switch-selected-color: CanvasText;\n}\n\n.underline [data-multi-switch-choice] {\n\tborder-block-end: 2px solid currentColor;\n}\n\n.underline [data-multi-switch-choice][data-selected] {\n\tborder-block-end: 4px solid currentColor;\n\tbox-shadow: none;\n\tfont-weight: 700;\n}\n\n.sliding-highlight [data-multi-switch-group] {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(3, minmax(0, 1fr));\n}\n\n.sliding-highlight [data-multi-switch-group] > legend {\n\tgrid-column: 1 / -1;\n}\n\n.sliding-highlight [data-multi-switch-group]::before {\n\tgrid-area: 2 / 1;\n\tz-index: 0;\n\tborder-radius: var(--multi-switch-radius, 0.5rem);\n\tbox-sizing: border-box;\n\tborder: 2px solid var(--multi-switch-selected-color, CanvasText);\n\tbackground: var(--multi-switch-selected-background, Canvas);\n\tcontent: '';\n\ttransition: transform 300ms ease;\n}\n\n.sliding-highlight [data-multi-switch-choice] {\n\tgrid-row: 2;\n\tz-index: 1;\n\tmargin: 0;\n\tborder-color: transparent;\n\tbackground: transparent;\n\tcolor: var(--multi-switch-color, CanvasText);\n\tbox-shadow: none;\n}\n\n.sliding-highlight [data-multi-switch-choice][data-selected] {\n\tcolor: var(--multi-switch-selected-color, CanvasText);\n}\n\n.sliding-highlight [data-value='list'] {\n\tgrid-column: 1;\n}\n\n.sliding-highlight [data-value='grid'] {\n\tgrid-column: 2;\n}\n\n.sliding-highlight [data-value='table'] {\n\tgrid-column: 3;\n}\n\n.sliding-highlight\n\t[data-multi-switch-group]:has([data-value='grid'][data-selected])::before {\n\ttransform: translateX(100%);\n}\n\n.sliding-highlight\n\t[data-multi-switch-group]:has([data-value='table'][data-selected])::before {\n\ttransform: translateX(200%);\n}\n\n.sliding-highlight\n\t[data-multi-switch-group]:dir(rtl):has(\n\t\t[data-value='grid'][data-selected]\n\t)::before {\n\ttransform: translateX(-100%);\n}\n\n.sliding-highlight\n\t[data-multi-switch-group]:dir(rtl):has(\n\t\t[data-value='table'][data-selected]\n\t)::before {\n\ttransform: translateX(-200%);\n}\n\n@media (prefers-reduced-motion: reduce) {\n\t.sliding-highlight [data-multi-switch-group]::before {\n\t\ttransition: none;\n\t}\n}\n\n.icons [data-multi-switch-choice]::before {\n\tcontent: '';\n\tinline-size: 1.4em;\n\tblock-size: 1.4em;\n\tbackground: currentColor;\n\tmask: var(--choice-icon) center / contain no-repeat;\n}\n\n.icons [data-value='system'] {\n\t--choice-icon: url('../examples/assets/monitor.svg');\n}\n\n.icons [data-value='light'] {\n\t--choice-icon: url('../examples/assets/sun.svg');\n}\n\n.icons [data-value='dark'] {\n\t--choice-icon: url('../examples/assets/moon.svg');\n}\n\n.size-grid {\n\t--multi-switch-padding: 0.5em 0.25em;\n}\n\n.size-grid [data-multi-switch-group] {\n\tdisplay: block;\n}\n\n.size-grid ul {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(auto-fit, minmax(3.25rem, 1fr));\n\tgap: 0.5rem;\n\tpadding: 0;\n\tmargin: 0;\n\tlist-style: none;\n}\n\n.size-grid [data-multi-switch-choice] {\n\tinline-size: 100%;\n\tmargin: 0;\n\tborder-radius: 0.4rem;\n}\n\n.size-grid [data-disabled]::after {\n\tcontent: '';\n\tposition: absolute;\n\tinset-inline-start: 0.25rem;\n\tinset-block-start: 50%;\n\tinline-size: calc(100% - 0.5rem);\n\tborder-block-start: 2px solid currentColor;\n\ttransform: rotate(-35deg);\n\tpointer-events: none;\n}\n\n@media (forced-colors: active) {\n\t.icons [data-multi-switch-choice]::before {\n\t\tdisplay: none;\n\t}\n\n\t.icons[icon-only] [data-multi-switch-label] {\n\t\tposition: static;\n\t\tinline-size: auto;\n\t\tblock-size: auto;\n\t\tmargin: 0;\n\t\toverflow: visible;\n\t\tclip-path: none;\n\t\twhite-space: normal;\n\t}\n}\n\n.visually-hidden {\n\tposition: absolute;\n\tinline-size: 1px;\n\tblock-size: 1px;\n\tpadding: 0;\n\tmargin: -1px;\n\toverflow: hidden;\n\tclip-path: inset(50%);\n\twhite-space: nowrap;\n\tborder: 0;\n}\n\n#event-log {\n\tmin-block-size: 8em;\n\twhite-space: pre-wrap;\n\toverflow-wrap: anywhere;\n}\n\n[data-view-preview][data-view='grid'] {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(2, minmax(0, 1fr));\n\tgap: 0.5rem;\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-multi-switch.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "shipping-choices",
+			"title": "Shipping choices",
+			"description": "<p>\n\tWrap a fieldset of labeled radios to give it a segmented appearance. Without\n\tJavaScript, these shipping choices remain ordinary radios, with “Standard”\n\tselected.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Default styling example: Shipping choices code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "index/shipping-choices/example.html" },
+			"sources": [
+				{
+					"file": "index/shipping-choices/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"delivery\">\n  <fieldset>\n    <legend>Delivery speed</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"delivery\"\n        value=\"standard\"\n        checked=\"\"\n      />Standard</label\n    >\n    <label\n      ><input\n        type=\"radio\"\n        name=\"delivery\"\n        value=\"express\"\n      />Express</label\n    >\n    <label\n      ><input\n        type=\"radio\"\n        name=\"delivery\"\n        value=\"overnight\"\n      />Overnight</label\n    >\n  </fieldset>\n</form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;delivery&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Delivery speed&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;delivery&quot;\n        value=&quot;standard&quot;\n        checked=&quot;&quot;\n      /&gt;Standard&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;delivery&quot;\n        value=&quot;express&quot;\n      /&gt;Express&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;delivery&quot;\n        value=&quot;overnight&quot;\n      /&gt;Overnight&lt;/label\n    &gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch id=\"delivery\">\n\t<fieldset>\n\t\t<legend>Delivery speed</legend>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"delivery\"\n\t\t\t\tvalue=\"standard\"\n\t\t\t\tchecked=\"\"\n\t\t\t/>Standard</label\n\t\t>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"delivery\"\n\t\t\t\tvalue=\"express\"\n\t\t\t/>Express</label\n\t\t>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"delivery\"\n\t\t\t\tvalue=\"overnight\"\n\t\t\t/>Overnight</label\n\t\t>\n\t</fieldset>\n</form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "clothing-size-choices",
+			"title": "Clothing sizes",
+			"description": "<p>\n\tKeep familiar size labels in a connected group. These native radios work\n\tbefore JavaScript loads, too.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Clothing sizes code 2",
+				"live": "Live example"
+			},
+			"live": { "html": "index/clothing-size-choices/example.html" },
+			"sources": [
+				{
+					"file": "index/clothing-size-choices/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"clothing-sizes\">\n  <fieldset>\n    <legend>T-shirt size</legend>\n    <label><input type=\"radio\" name=\"shirt-size\" value=\"S\" />S</label>\n    <label><input type=\"radio\" name=\"shirt-size\" value=\"M\" />M</label>\n    <label><input type=\"radio\" name=\"shirt-size\" value=\"L\" />L</label>\n    <label><input type=\"radio\" name=\"shirt-size\" value=\"XL\" />XL</label>\n  </fieldset>\n</form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;clothing-sizes&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;T-shirt size&lt;/legend&gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;shirt-size&quot; value=&quot;S&quot; /&gt;S&lt;/label&gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;shirt-size&quot; value=&quot;M&quot; /&gt;M&lt;/label&gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;shirt-size&quot; value=&quot;L&quot; /&gt;L&lt;/label&gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;shirt-size&quot; value=&quot;XL&quot; /&gt;XL&lt;/label&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch id=\"clothing-sizes\">\n\t<fieldset>\n\t\t<legend>T-shirt size</legend>\n\t\t<label><input type=\"radio\" name=\"shirt-size\" value=\"S\" />S</label>\n\t\t<label><input type=\"radio\" name=\"shirt-size\" value=\"M\" />M</label>\n\t\t<label><input type=\"radio\" name=\"shirt-size\" value=\"L\" />L</label>\n\t\t<label><input type=\"radio\" name=\"shirt-size\" value=\"XL\" />XL</label>\n\t</fieldset>\n</form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "shoe-size-grid",
+			"title": "Wrapping group: Shoe sizes",
+			"description": "<p>\n\tUse your own grid for a longer list. Each size has its own border and\n\trounded corners rather than pretending the wrapped rows form one continuous\n\tswitch. A diagonal line marks disabled sizes as unavailable. Smaller\n\thorizontal padding keeps decimal sizes on one line.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Wrapping group: Shoe sizes code 3",
+				"live": "Live example"
+			},
+			"live": { "html": "index/shoe-size-grid/example.html" },
+			"sources": [
+				{
+					"file": "index/shoe-size-grid/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"shoe-sizes\" class=\"size-grid\">\n  <fieldset>\n    <legend>Shoe size (US women’s)</legend>\n    <ul>\n      <li>\n        <label\n          ><input type=\"radio\" name=\"shoe-size\" value=\"6\" />6</label\n        >\n      </li>\n      <li>\n        <label\n          ><input\n            type=\"radio\"\n            name=\"shoe-size\"\n            value=\"6.5\"\n          />6.5</label\n        >\n      </li>\n      <li>\n        <label\n          ><input type=\"radio\" name=\"shoe-size\" value=\"7\" />7</label\n        >\n      </li>\n      <li>\n        <label\n          ><input\n            type=\"radio\"\n            name=\"shoe-size\"\n            value=\"7.5\"\n          />7.5</label\n        >\n      </li>\n      <li>\n        <label\n          ><input type=\"radio\" name=\"shoe-size\" value=\"8\" />8</label\n        >\n      </li>\n      <li>\n        <label\n          ><input\n            type=\"radio\"\n            name=\"shoe-size\"\n            value=\"8.5\"\n            disabled=\"\"\n          />8.5<span class=\"visually-hidden\">\n            (unavailable)</span\n          ></label\n        >\n      </li>\n      <li>\n        <label\n          ><input type=\"radio\" name=\"shoe-size\" value=\"9\" />9</label\n        >\n      </li>\n      <li>\n        <label\n          ><input\n            type=\"radio\"\n            name=\"shoe-size\"\n            value=\"9.5\"\n          />9.5</label\n        >\n      </li>\n      <li>\n        <label\n          ><input type=\"radio\" name=\"shoe-size\" value=\"10\" />10</label\n        >\n      </li>\n      <li>\n        <label\n          ><input\n            type=\"radio\"\n            name=\"shoe-size\"\n            value=\"10.5\"\n          />10.5</label\n        >\n      </li>\n      <li>\n        <label\n          ><input type=\"radio\" name=\"shoe-size\" value=\"11\" />11</label\n        >\n      </li>\n    </ul>\n  </fieldset>\n</form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;shoe-sizes&quot; class=&quot;size-grid&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Shoe size (US women’s)&lt;/legend&gt;\n    &lt;ul&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input type=&quot;radio&quot; name=&quot;shoe-size&quot; value=&quot;6&quot; /&gt;6&lt;/label\n        &gt;\n      &lt;/li&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input\n            type=&quot;radio&quot;\n            name=&quot;shoe-size&quot;\n            value=&quot;6.5&quot;\n          /&gt;6.5&lt;/label\n        &gt;\n      &lt;/li&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input type=&quot;radio&quot; name=&quot;shoe-size&quot; value=&quot;7&quot; /&gt;7&lt;/label\n        &gt;\n      &lt;/li&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input\n            type=&quot;radio&quot;\n            name=&quot;shoe-size&quot;\n            value=&quot;7.5&quot;\n          /&gt;7.5&lt;/label\n        &gt;\n      &lt;/li&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input type=&quot;radio&quot; name=&quot;shoe-size&quot; value=&quot;8&quot; /&gt;8&lt;/label\n        &gt;\n      &lt;/li&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input\n            type=&quot;radio&quot;\n            name=&quot;shoe-size&quot;\n            value=&quot;8.5&quot;\n            disabled=&quot;&quot;\n          /&gt;8.5&lt;span class=&quot;visually-hidden&quot;&gt;\n            (unavailable)&lt;/span\n          &gt;&lt;/label\n        &gt;\n      &lt;/li&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input type=&quot;radio&quot; name=&quot;shoe-size&quot; value=&quot;9&quot; /&gt;9&lt;/label\n        &gt;\n      &lt;/li&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input\n            type=&quot;radio&quot;\n            name=&quot;shoe-size&quot;\n            value=&quot;9.5&quot;\n          /&gt;9.5&lt;/label\n        &gt;\n      &lt;/li&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input type=&quot;radio&quot; name=&quot;shoe-size&quot; value=&quot;10&quot; /&gt;10&lt;/label\n        &gt;\n      &lt;/li&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input\n            type=&quot;radio&quot;\n            name=&quot;shoe-size&quot;\n            value=&quot;10.5&quot;\n          /&gt;10.5&lt;/label\n        &gt;\n      &lt;/li&gt;\n      &lt;li&gt;\n        &lt;label\n          &gt;&lt;input type=&quot;radio&quot; name=&quot;shoe-size&quot; value=&quot;11&quot; /&gt;11&lt;/label\n        &gt;\n      &lt;/li&gt;\n    &lt;/ul&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "\n.size-grid {\n  --multi-switch-padding: 0.5em 0.25em;\n}\n\n.size-grid [data-multi-switch-group] {\n  display: block;\n}\n\n.size-grid ul {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(3.25rem, 1fr));\n  gap: 0.5rem;\n  padding: 0;\n  margin: 0;\n  list-style: none;\n}\n\n.size-grid [data-multi-switch-choice] {\n  inline-size: 100%;\n  margin: 0;\n  border-radius: 0.4rem;\n}\n\n.size-grid [data-disabled]::after {\n  content: '';\n  position: absolute;\n  inset-inline-start: 0.25rem;\n  inset-block-start: 50%;\n  inline-size: calc(100% - 0.5rem);\n  border-block-start: 2px solid currentColor;\n  transform: rotate(-35deg);\n  pointer-events: none;\n}\n\n.visually-hidden {\n  position: absolute;\n  inline-size: 1px;\n  block-size: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}",
+					"marked": "<mark>\n.size-grid {\n  --multi-switch-padding: 0.5em 0.25em;\n}\n\n.size-grid [data-multi-switch-group] {\n  display: block;\n}\n\n.size-grid ul {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(3.25rem, 1fr));\n  gap: 0.5rem;\n  padding: 0;\n  margin: 0;\n  list-style: none;\n}\n\n.size-grid [data-multi-switch-choice] {\n  inline-size: 100%;\n  margin: 0;\n  border-radius: 0.4rem;\n}\n\n.size-grid [data-disabled]::after {\n  content: '';\n  position: absolute;\n  inset-inline-start: 0.25rem;\n  inset-block-start: 50%;\n  inline-size: calc(100% - 0.5rem);\n  border-block-start: 2px solid currentColor;\n  transform: rotate(-35deg);\n  pointer-events: none;\n}\n\n.visually-hidden {\n  position: absolute;\n  inline-size: 1px;\n  block-size: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch id=\"shoe-sizes\" class=\"size-grid\">\n\t<fieldset>\n\t\t<legend>Shoe size (US women’s)</legend>\n\t\t<ul>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"radio\" name=\"shoe-size\" value=\"6\" />6</label\n\t\t\t\t>\n\t\t\t</li>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input\n\t\t\t\t\t\ttype=\"radio\"\n\t\t\t\t\t\tname=\"shoe-size\"\n\t\t\t\t\t\tvalue=\"6.5\"\n\t\t\t\t\t/>6.5</label\n\t\t\t\t>\n\t\t\t</li>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"radio\" name=\"shoe-size\" value=\"7\" />7</label\n\t\t\t\t>\n\t\t\t</li>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input\n\t\t\t\t\t\ttype=\"radio\"\n\t\t\t\t\t\tname=\"shoe-size\"\n\t\t\t\t\t\tvalue=\"7.5\"\n\t\t\t\t\t/>7.5</label\n\t\t\t\t>\n\t\t\t</li>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"radio\" name=\"shoe-size\" value=\"8\" />8</label\n\t\t\t\t>\n\t\t\t</li>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input\n\t\t\t\t\t\ttype=\"radio\"\n\t\t\t\t\t\tname=\"shoe-size\"\n\t\t\t\t\t\tvalue=\"8.5\"\n\t\t\t\t\t\tdisabled=\"\"\n\t\t\t\t\t/>8.5<span class=\"visually-hidden\">\n\t\t\t\t\t\t(unavailable)</span\n\t\t\t\t\t></label\n\t\t\t\t>\n\t\t\t</li>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"radio\" name=\"shoe-size\" value=\"9\" />9</label\n\t\t\t\t>\n\t\t\t</li>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input\n\t\t\t\t\t\ttype=\"radio\"\n\t\t\t\t\t\tname=\"shoe-size\"\n\t\t\t\t\t\tvalue=\"9.5\"\n\t\t\t\t\t/>9.5</label\n\t\t\t\t>\n\t\t\t</li>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"radio\" name=\"shoe-size\" value=\"10\" />10</label\n\t\t\t\t>\n\t\t\t</li>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input\n\t\t\t\t\t\ttype=\"radio\"\n\t\t\t\t\t\tname=\"shoe-size\"\n\t\t\t\t\t\tvalue=\"10.5\"\n\t\t\t\t\t/>10.5</label\n\t\t\t\t>\n\t\t\t</li>\n\t\t\t<li>\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"radio\" name=\"shoe-size\" value=\"11\" />11</label\n\t\t\t\t>\n\t\t\t</li>\n\t\t</ul>\n\t</fieldset>\n</form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "attribute-choices",
+			"title": "Generate a group from attributes",
+			"description": "<p>\n\tSet <code>name</code>, <code>label</code>, and <code>choices</code> to\n\tcreate a billing-frequency group. This empty element has no controls without\n\tJavaScript. An authored fieldset takes precedence over these attributes.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Generate a group from attributes code 4",
+				"live": "Live example"
+			},
+			"live": { "html": "index/attribute-choices/example.html" },
+			"sources": [
+				{
+					"file": "index/attribute-choices/example.html",
+					"language": "html",
+					"code": "<form-multi-switch\n  id=\"billing\"\n  name=\"billing\"\n  label=\"Billing frequency\"\n  choices='[{\"label\":\"Monthly\",\"value\":\"monthly\"},{\"label\":\"Quarterly\",\"value\":\"quarterly\"},{\"label\":\"Annually\",\"value\":\"annual\"}]'\n  value=\"quarterly\"\n></form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch\n  id=&quot;billing&quot;\n  name=&quot;billing&quot;\n  label=&quot;Billing frequency&quot;\n  choices='[{&quot;label&quot;:&quot;Monthly&quot;,&quot;value&quot;:&quot;monthly&quot;},{&quot;label&quot;:&quot;Quarterly&quot;,&quot;value&quot;:&quot;quarterly&quot;},{&quot;label&quot;:&quot;Annually&quot;,&quot;value&quot;:&quot;annual&quot;}]'\n  value=&quot;quarterly&quot;\n&gt;&lt;/form-multi-switch&gt;</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch\n\tid=\"billing\"\n\tname=\"billing\"\n\tlabel=\"Billing frequency\"\n\tchoices='[{\"label\":\"Monthly\",\"value\":\"monthly\"},{\"label\":\"Quarterly\",\"value\":\"quarterly\"},{\"label\":\"Annually\",\"value\":\"annual\"}]'\n\tvalue=\"quarterly\"\n></form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "application-choices",
+			"title": "Create choices from application data",
+			"description": "<p>\n\tIf you want to generate the multi-switch options dynamically, use\n\t<code>configure()</code>.\n</p>\n<p>\n\tThis demo also shows how to update the selected value programmatically after\n\tthe multi-switch has been configured.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Pure JS example: Generate a multi-switch from application data code 5",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "index/application-choices/example.html",
+				"behavior": { "file": "behavior.js", "export": "mountDensity" }
+			},
+			"sources": [
+				{
+					"file": "index/application-choices/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"js-density\"></form-multi-switch>\n<p>\n  <button id=\"set-density\" type=\"button\" hidden=\"\">\n    Set “Compact” via the API\n  </button>\n</p>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;js-density&quot;&gt;&lt;/form-multi-switch&gt;</mark>\n&lt;p&gt;\n  &lt;button id=&quot;set-density&quot; type=&quot;button&quot; hidden=&quot;&quot;&gt;\n    Set “Compact” via the API\n  &lt;/button&gt;\n&lt;/p&gt;"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mountDensity(root) {\n  const control = root.querySelector('#js-density');\n  const button = root.querySelector('#set-density');\n  const controller = new AbortController();\n  const hidden = button.hidden;\n  customElements.whenDefined('form-multi-switch').then(async () => {\n    if (controller.signal.aborted) return;\n    try {\n      control.configure({\n        name: 'density',\n        label: 'Display density',\n        choices: [\n          { label: 'Comfortable', value: 'comfortable' },\n          { label: 'Compact', value: 'compact' },\n          { label: 'Condensed', value: 'condensed' },\n        ],\n        value: 'comfortable',\n      });\n      await control.ready;\n      if (controller.signal.aborted) return;\n      button.hidden = false;\n      button.addEventListener(\n        'click',\n        () => {\n          control.value = 'compact';\n        },\n        { signal: controller.signal },\n      );\n    } catch (error) {\n      console.error(\n        'The configured demo control could not initialize.',\n        error,\n      );\n    }\n  });\n  return () => {\n    controller.abort();\n    button.hidden = hidden;\n  };\n}",
+					"marked": "<mark>export function mountDensity(root) {</mark>\n<mark>  const control = root.querySelector('#js-density');</mark>\n<mark>  const button = root.querySelector('#set-density');</mark>\n<mark>  const controller = new AbortController();</mark>\n<mark>  const hidden = button.hidden;</mark>\n<mark>  customElements.whenDefined('form-multi-switch').then(async () =&gt; {</mark>\n<mark>    if (controller.signal.aborted) return;</mark>\n<mark>    try {</mark>\n<mark>      control.configure({</mark>\n<mark>        name: 'density',</mark>\n<mark>        label: 'Display density',</mark>\n<mark>        choices: [</mark>\n<mark>          { label: 'Comfortable', value: 'comfortable' },</mark>\n<mark>          { label: 'Compact', value: 'compact' },</mark>\n<mark>          { label: 'Condensed', value: 'condensed' },</mark>\n<mark>        ],</mark>\n<mark>        value: 'comfortable',</mark>\n<mark>      });</mark>\n<mark>      await control.ready;</mark>\n<mark>      if (controller.signal.aborted) return;</mark>\n<mark>      button.hidden = false;</mark>\n<mark>      button.addEventListener(</mark>\n<mark>        'click',</mark>\n<mark>        () =&gt; {</mark>\n<mark>          control.value = 'compact';</mark>\n<mark>        },</mark>\n<mark>        { signal: controller.signal },</mark>\n<mark>      );</mark>\n<mark>    } catch (error) {</mark>\n<mark>      console.error(</mark>\n<mark>        'The configured demo control could not initialize.',</mark>\n<mark>        error,</mark>\n<mark>      );</mark>\n<mark>    }</mark>\n<mark>  });</mark>\n<mark>  return () =&gt; {</mark>\n<mark>    controller.abort();</mark>\n<mark>    button.hidden = hidden;</mark>\n<mark>  };</mark>\n<mark>}</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch id=\"js-density\"></form-multi-switch>\n<p>\n\t<button id=\"set-density\" type=\"button\" hidden=\"\">\n\t\tSet “Compact” via the API\n\t</button>\n</p>\n",
+			"styles": "",
+			"behavior": "export function mountDensity(root) {\n\tconst control = root.querySelector('#js-density');\n\tconst button = root.querySelector('#set-density');\n\tconst controller = new AbortController();\n\tconst hidden = button.hidden;\n\tcustomElements.whenDefined('form-multi-switch').then(async () => {\n\t\tif (controller.signal.aborted) return;\n\t\ttry {\n\t\t\tcontrol.configure({\n\t\t\t\tname: 'density',\n\t\t\t\tlabel: 'Display density',\n\t\t\t\tchoices: [\n\t\t\t\t\t{ label: 'Comfortable', value: 'comfortable' },\n\t\t\t\t\t{ label: 'Compact', value: 'compact' },\n\t\t\t\t\t{ label: 'Condensed', value: 'condensed' },\n\t\t\t\t],\n\t\t\t\tvalue: 'comfortable',\n\t\t\t});\n\t\t\tawait control.ready;\n\t\t\tif (controller.signal.aborted) return;\n\t\t\tbutton.hidden = false;\n\t\t\tbutton.addEventListener(\n\t\t\t\t'click',\n\t\t\t\t() => {\n\t\t\t\t\tcontrol.value = 'compact';\n\t\t\t\t},\n\t\t\t\t{ signal: controller.signal },\n\t\t\t);\n\t\t} catch (error) {\n\t\t\tconsole.error(\n\t\t\t\t'The configured demo control could not initialize.',\n\t\t\t\terror,\n\t\t\t);\n\t\t}\n\t});\n\treturn () => {\n\t\tcontroller.abort();\n\t\tbutton.hidden = hidden;\n\t};\n}\n\nexport function mountForm(root) {\n\tconst form = root.querySelector('#required-form');\n\tconst controller = new AbortController();\n\tform.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tevent.preventDefault();\n\t\t\tform.querySelector('output').textContent = JSON.stringify(\n\t\t\t\tObject.fromEntries(new FormData(form)),\n\t\t\t);\n\t\t},\n\t\t{ signal: controller.signal },\n\t);\n\treturn () => controller.abort();\n}\n\nexport function mountEvents(root) {\n\tconst control = root.querySelector('#event-view');\n\tconst output = root.querySelector('#event-log');\n\tconst controller = new AbortController();\n\tconst entries = [];\n\tfor (const name of ['activate', 'change']) {\n\t\tcontrol.addEventListener(\n\t\t\t`form-multi-switch:${name}`,\n\t\t\t(event) => {\n\t\t\t\tentries.unshift(`${name} ${JSON.stringify(event.detail)}`);\n\t\t\t\tentries.length = Math.min(entries.length, 6);\n\t\t\t\toutput.textContent = entries.join('\\n');\n\t\t\t},\n\t\t\t{ signal: controller.signal },\n\t\t);\n\t}\n\treturn () => controller.abort();\n}\n\nexport function mountStatus(root) {\n\tconst control = root.querySelector('#behavior');\n\tconst status = root.querySelector('[data-status]');\n\tconst controller = new AbortController();\n\tconst update = () => {\n\t\tif (control.state === 'ready')\n\t\t\tstatus.textContent = status.dataset.readyMessage;\n\t\tif (control.state === 'error')\n\t\t\tstatus.textContent = status.dataset.errorMessage;\n\t};\n\tfor (const name of ['ready', 'error'])\n\t\tcontrol.addEventListener(`form-multi-switch:${name}`, update, {\n\t\t\tsignal: controller.signal,\n\t\t});\n\tupdate();\n\treturn () => controller.abort();\n}\n",
+			"behaviorPath": "../examples/./behavior.js"
+		},
+		{
+			"id": "required-preference",
+			"title": "Example: Selection required",
+			"description": "<p>\n\tTry to submit without a selection to see native validation. Choose Email or\n\tPhone, then submit to inspect the form value. Reset clears the choice\n\tbecause neither radio has an authored\n\t<code>checked</code> default. Native validation and reset still work without\n\tJavaScript; the result output below needs JavaScript.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Example: Selection required code 11",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "index/required-preference/example.html",
+				"behavior": { "file": "behavior.js", "export": "mountForm" }
+			},
+			"sources": [
+				{
+					"file": "index/required-preference/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"required\" required=\"\">\n  <fieldset>\n    <legend>Contact preference (required)</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"contact\"\n        value=\"email\"\n        required=\"\"\n      />Email</label\n    >\n    <label\n      ><input\n        type=\"radio\"\n        name=\"contact\"\n        value=\"phone\"\n        required=\"\"\n      />Phone</label\n    >\n  </fieldset>\n</form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;required&quot; required=&quot;&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Contact preference (required)&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;contact&quot;\n        value=&quot;email&quot;\n        required=&quot;&quot;\n      /&gt;Email&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;contact&quot;\n        value=&quot;phone&quot;\n        required=&quot;&quot;\n      /&gt;Phone&lt;/label\n    &gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form id=\"required-form\">\n\t<form-multi-switch id=\"required\" required=\"\">\n\t\t<fieldset>\n\t\t\t<legend>Contact preference (required)</legend>\n\t\t\t<label\n\t\t\t\t><input\n\t\t\t\t\ttype=\"radio\"\n\t\t\t\t\tname=\"contact\"\n\t\t\t\t\tvalue=\"email\"\n\t\t\t\t\trequired=\"\"\n\t\t\t\t/>Email</label\n\t\t\t>\n\t\t\t<label\n\t\t\t\t><input\n\t\t\t\t\ttype=\"radio\"\n\t\t\t\t\tname=\"contact\"\n\t\t\t\t\tvalue=\"phone\"\n\t\t\t\t\trequired=\"\"\n\t\t\t\t/>Phone</label\n\t\t\t>\n\t\t</fieldset>\n\t</form-multi-switch>\n\t<p>\n\t\t<button type=\"submit\">Validate preference</button>\n\t\t<button type=\"reset\">Reset form</button>\n\t</p>\n\t<output aria-live=\"polite\">Choose a preference before submitting.</output>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mountDensity(root) {\n\tconst control = root.querySelector('#js-density');\n\tconst button = root.querySelector('#set-density');\n\tconst controller = new AbortController();\n\tconst hidden = button.hidden;\n\tcustomElements.whenDefined('form-multi-switch').then(async () => {\n\t\tif (controller.signal.aborted) return;\n\t\ttry {\n\t\t\tcontrol.configure({\n\t\t\t\tname: 'density',\n\t\t\t\tlabel: 'Display density',\n\t\t\t\tchoices: [\n\t\t\t\t\t{ label: 'Comfortable', value: 'comfortable' },\n\t\t\t\t\t{ label: 'Compact', value: 'compact' },\n\t\t\t\t\t{ label: 'Condensed', value: 'condensed' },\n\t\t\t\t],\n\t\t\t\tvalue: 'comfortable',\n\t\t\t});\n\t\t\tawait control.ready;\n\t\t\tif (controller.signal.aborted) return;\n\t\t\tbutton.hidden = false;\n\t\t\tbutton.addEventListener(\n\t\t\t\t'click',\n\t\t\t\t() => {\n\t\t\t\t\tcontrol.value = 'compact';\n\t\t\t\t},\n\t\t\t\t{ signal: controller.signal },\n\t\t\t);\n\t\t} catch (error) {\n\t\t\tconsole.error(\n\t\t\t\t'The configured demo control could not initialize.',\n\t\t\t\terror,\n\t\t\t);\n\t\t}\n\t});\n\treturn () => {\n\t\tcontroller.abort();\n\t\tbutton.hidden = hidden;\n\t};\n}\n\nexport function mountForm(root) {\n\tconst form = root.querySelector('#required-form');\n\tconst controller = new AbortController();\n\tform.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tevent.preventDefault();\n\t\t\tform.querySelector('output').textContent = JSON.stringify(\n\t\t\t\tObject.fromEntries(new FormData(form)),\n\t\t\t);\n\t\t},\n\t\t{ signal: controller.signal },\n\t);\n\treturn () => controller.abort();\n}\n\nexport function mountEvents(root) {\n\tconst control = root.querySelector('#event-view');\n\tconst output = root.querySelector('#event-log');\n\tconst controller = new AbortController();\n\tconst entries = [];\n\tfor (const name of ['activate', 'change']) {\n\t\tcontrol.addEventListener(\n\t\t\t`form-multi-switch:${name}`,\n\t\t\t(event) => {\n\t\t\t\tentries.unshift(`${name} ${JSON.stringify(event.detail)}`);\n\t\t\t\tentries.length = Math.min(entries.length, 6);\n\t\t\t\toutput.textContent = entries.join('\\n');\n\t\t\t},\n\t\t\t{ signal: controller.signal },\n\t\t);\n\t}\n\treturn () => controller.abort();\n}\n\nexport function mountStatus(root) {\n\tconst control = root.querySelector('#behavior');\n\tconst status = root.querySelector('[data-status]');\n\tconst controller = new AbortController();\n\tconst update = () => {\n\t\tif (control.state === 'ready')\n\t\t\tstatus.textContent = status.dataset.readyMessage;\n\t\tif (control.state === 'error')\n\t\t\tstatus.textContent = status.dataset.errorMessage;\n\t};\n\tfor (const name of ['ready', 'error'])\n\t\tcontrol.addEventListener(`form-multi-switch:${name}`, update, {\n\t\t\tsignal: controller.signal,\n\t\t});\n\tupdate();\n\treturn () => controller.abort();\n}\n",
+			"behaviorPath": "../examples/./behavior.js"
+		},
+		{
+			"id": "disabled-choice",
+			"title": "Example: Disabled choice",
+			"description": "<p>\n\tPDF starts checked but disabled. CSV and JSON remain selectable: choose\n\teither to move away from PDF, then try to select PDF again. The native\n\tdisabled input prevents users from returning to it.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Example: Disabled choice code 12",
+				"live": "Live example"
+			},
+			"live": { "html": "index/disabled-choice/example.html" },
+			"sources": [
+				{
+					"file": "index/disabled-choice/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"unavailable\">\n  <fieldset>\n    <legend>Export format</legend>\n    <label><input type=\"radio\" name=\"export\" value=\"csv\" />CSV</label>\n    <label><input type=\"radio\" name=\"export\" value=\"json\" />JSON</label>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"export\"\n        value=\"pdf\"\n        disabled=\"\"\n        checked=\"\"\n      />PDF</label\n    >\n  </fieldset>\n</form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;unavailable&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Export format&lt;/legend&gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;export&quot; value=&quot;csv&quot; /&gt;CSV&lt;/label&gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;export&quot; value=&quot;json&quot; /&gt;JSON&lt;/label&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;export&quot;\n        value=&quot;pdf&quot;\n        disabled=&quot;&quot;\n        checked=&quot;&quot;\n      /&gt;PDF&lt;/label\n    &gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch id=\"unavailable\">\n\t<fieldset>\n\t\t<legend>Export format</legend>\n\t\t<label><input type=\"radio\" name=\"export\" value=\"csv\" />CSV</label>\n\t\t<label><input type=\"radio\" name=\"export\" value=\"json\" />JSON</label>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"export\"\n\t\t\t\tvalue=\"pdf\"\n\t\t\t\tdisabled=\"\"\n\t\t\t\tchecked=\"\"\n\t\t\t/>PDF</label\n\t\t>\n\t</fieldset>\n</form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "disabled-group",
+			"title": "Example: Disabled group",
+			"description": "<p>\n\tA disabled group keeps its checked value but cannot be changed and is\n\tomitted from form submission. The selection remains available when the group\n\tis re-enabled. Use <code>readonly</code> instead when the current value\n\tshould remain enabled and submitted.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Example: Disabled group code 13",
+				"live": "Live example"
+			},
+			"live": { "html": "index/disabled-group/example.html" },
+			"sources": [
+				{
+					"file": "index/disabled-group/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"disabled\">\n  <fieldset disabled=\"\">\n    <legend>Unavailable archive formats</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"archive\"\n        value=\"zip\"\n        checked=\"\"\n      />ZIP</label\n    >\n    <label><input type=\"radio\" name=\"archive\" value=\"tar\" />TAR</label>\n  </fieldset>\n</form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;disabled&quot;&gt;</mark>\n  &lt;fieldset disabled=&quot;&quot;&gt;\n    &lt;legend&gt;Unavailable archive formats&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;archive&quot;\n        value=&quot;zip&quot;\n        checked=&quot;&quot;\n      /&gt;ZIP&lt;/label\n    &gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;archive&quot; value=&quot;tar&quot; /&gt;TAR&lt;/label&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch id=\"disabled\">\n\t<fieldset disabled=\"\">\n\t\t<legend>Unavailable archive formats</legend>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"archive\"\n\t\t\t\tvalue=\"zip\"\n\t\t\t\tchecked=\"\"\n\t\t\t/>ZIP</label\n\t\t>\n\t\t<label><input type=\"radio\" name=\"archive\" value=\"tar\" />TAR</label>\n\t</fieldset>\n</form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "read-only-group",
+			"title": "Example: Read-only group",
+			"description": "<p>\n\tA read-only group keeps its selected value, remains enabled, and can be\n\tsubmitted. Users can focus it but cannot change the selection after\n\tenhancement. HTML radios have no native read-only state, so this restriction\n\tneeds JavaScript.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Example: Read-only group code 14",
+				"live": "Live example"
+			},
+			"live": { "html": "index/read-only-group/example.html" },
+			"sources": [
+				{
+					"file": "index/read-only-group/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"readonly\" readonly=\"\">\n  <fieldset>\n    <legend>Archive format</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"archive-readonly\"\n        value=\"zip\"\n        checked=\"\"\n      />ZIP</label\n    >\n    <label\n      ><input\n        type=\"radio\"\n        name=\"archive-readonly\"\n        value=\"tar\"\n      />TAR</label\n    >\n  </fieldset>\n</form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;readonly&quot; readonly=&quot;&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Archive format&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;archive-readonly&quot;\n        value=&quot;zip&quot;\n        checked=&quot;&quot;\n      /&gt;ZIP&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;archive-readonly&quot;\n        value=&quot;tar&quot;\n      /&gt;TAR&lt;/label\n    &gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch id=\"readonly\" readonly=\"\">\n\t<fieldset>\n\t\t<legend>Archive format</legend>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"archive-readonly\"\n\t\t\t\tvalue=\"zip\"\n\t\t\t\tchecked=\"\"\n\t\t\t/>ZIP</label\n\t\t>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"archive-readonly\"\n\t\t\t\tvalue=\"tar\"\n\t\t\t/>TAR</label\n\t\t>\n\t</fieldset>\n</form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "french-labels",
+			"title": "Translate labels without changing values",
+			"description": "<p>\n\tRewrite labels for your application’s vocabulary or translate them, while\n\tkeeping submission values stable. This French group uses the same values as\n\tthe English density choices.\n</p>\n",
+			"lang": "fr",
+			"dir": "ltr",
+			"labels": {
+				"code": "Exemple de densité en français",
+				"live": "Exemple interactif"
+			},
+			"live": { "html": "index/french-labels/example.html" },
+			"sources": [
+				{
+					"file": "index/french-labels/example.html",
+					"language": "html",
+					"code": "<form-multi-switch\n  id=\"translated\"\n  name=\"densite\"\n  label=\"Densité\"\n  choices='[{\"label\":\"Aérée\",\"value\":\"comfortable\"},{\"label\":\"Compacte\",\"value\":\"compact\"},{\"label\":\"Condensée\",\"value\":\"condensed\"}]'\n  value=\"comfortable\"\n></form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch\n  id=&quot;translated&quot;\n  name=&quot;densite&quot;\n  label=&quot;Densité&quot;\n  choices='[{&quot;label&quot;:&quot;Aérée&quot;,&quot;value&quot;:&quot;comfortable&quot;},{&quot;label&quot;:&quot;Compacte&quot;,&quot;value&quot;:&quot;compact&quot;},{&quot;label&quot;:&quot;Condensée&quot;,&quot;value&quot;:&quot;condensed&quot;}]'\n  value=&quot;comfortable&quot;\n&gt;&lt;/form-multi-switch&gt;</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch\n\tid=\"translated\"\n\tname=\"densite\"\n\tlabel=\"Densité\"\n\tchoices='[{\"label\":\"Aérée\",\"value\":\"comfortable\"},{\"label\":\"Compacte\",\"value\":\"compact\"},{\"label\":\"Condensée\",\"value\":\"condensed\"}]'\n\tvalue=\"comfortable\"\n></form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "arabic-direction",
+			"title": "Use a right-to-left language",
+			"description": "<p>\n\tSet <code>lang</code> on the surrounding content and <code>dir</code> on the\n\tgroup. These authored Arabic labels remain available without JavaScript.\n</p>\n",
+			"lang": "ar",
+			"dir": "rtl",
+			"labels": {
+				"code": "مثال على اتجاه الكتابة بالعربية",
+				"live": "مثال تفاعلي"
+			},
+			"live": { "html": "index/arabic-direction/example.html" },
+			"sources": [
+				{
+					"file": "index/arabic-direction/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"rtl\" class=\"pill\">\n  <fieldset>\n    <legend>حجم النص</legend>\n    <label><input type=\"radio\" name=\"text-size\" value=\"small\" />صغير</label>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"text-size\"\n        value=\"medium\"\n        checked=\"\"\n      />متوسط</label\n    >\n    <label><input type=\"radio\" name=\"text-size\" value=\"large\" />كبير</label>\n  </fieldset>\n</form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;rtl&quot; class=&quot;pill&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;حجم النص&lt;/legend&gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;text-size&quot; value=&quot;small&quot; /&gt;صغير&lt;/label&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;text-size&quot;\n        value=&quot;medium&quot;\n        checked=&quot;&quot;\n      /&gt;متوسط&lt;/label\n    &gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;text-size&quot; value=&quot;large&quot; /&gt;كبير&lt;/label&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch id=\"rtl\" class=\"pill\">\n\t<fieldset>\n\t\t<legend>حجم النص</legend>\n\t\t<label><input type=\"radio\" name=\"text-size\" value=\"small\" />صغير</label>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"text-size\"\n\t\t\t\tvalue=\"medium\"\n\t\t\t\tchecked=\"\"\n\t\t\t/>متوسط</label\n\t\t>\n\t\t<label><input type=\"radio\" name=\"text-size\" value=\"large\" />كبير</label>\n\t</fieldset>\n</form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "saved-reports-view",
+			"title": "Example: Switch between a list and a grid",
+			"description": "<p>\n\tThis script reads the selected value and changes how the saved reports are\n\tdisplayed. You don’t need a separate\n\t<code>&lt;script&gt;</code> element to load it.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Example: Switch between a list and a grid code 16",
+				"live": "Live example"
+			},
+			"live": { "html": "index/saved-reports-view/example.html" },
+			"sources": [
+				{
+					"file": "index/saved-reports-view/example.html",
+					"language": "html",
+					"code": "<form-multi-switch\n  id=\"script-example\"\n  script=\"../examples/assets/view-behavior.js\"\n>\n  <fieldset>\n    <legend>Saved reports view</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"reports-view\"\n        value=\"list\"\n        checked=\"\"\n      />List</label\n    >\n    <label\n      ><input type=\"radio\" name=\"reports-view\" value=\"grid\" />Grid</label\n    >\n  </fieldset>\n</form-multi-switch>\n<ul data-view-preview=\"\">\n  <li>Weekly sales</li>\n  <li>Stock levels</li>\n  <li>Returns</li>\n  <li>Customer feedback</li>\n</ul>",
+					"marked": "<mark>&lt;form-multi-switch\n  id=&quot;script-example&quot;\n  script=&quot;../examples/assets/view-behavior.js&quot;\n&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Saved reports view&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;reports-view&quot;\n        value=&quot;list&quot;\n        checked=&quot;&quot;\n      /&gt;List&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input type=&quot;radio&quot; name=&quot;reports-view&quot; value=&quot;grid&quot; /&gt;Grid&lt;/label\n    &gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>\n&lt;ul data-view-preview=&quot;&quot;&gt;\n  &lt;li&gt;Weekly sales&lt;/li&gt;\n  &lt;li&gt;Stock levels&lt;/li&gt;\n  &lt;li&gt;Returns&lt;/li&gt;\n  &lt;li&gt;Customer feedback&lt;/li&gt;\n&lt;/ul&gt;"
+				},
+				{
+					"file": "behaviors/view-behavior.js",
+					"language": "javascript",
+					"code": "export function initialize(control, { signal }) {\n  const preview = control.parentElement.querySelector('[data-view-preview]');\n  const update = () => {\n    preview.dataset.view = control.value;\n  };\n  control.addEventListener('form-multi-switch:change', update, { signal });\n  update();\n  return () => preview.removeAttribute('data-view');\n}",
+					"marked": "<mark>export function initialize(control, { signal }) {\n  const preview = control.parentElement.querySelector('[data-view-preview]');\n  const update = () =&gt; {\n    preview.dataset.view = control.value;\n  };\n  control.addEventListener('form-multi-switch:change', update, { signal });\n  update();\n  return () =&gt; preview.removeAttribute('data-view');\n}</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "\n[data-view-preview][data-view='grid'] {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 0.5rem;\n}",
+					"marked": "<mark>\n[data-view-preview][data-view='grid'] {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 0.5rem;\n}</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch\n\tid=\"script-example\"\n\tscript=\"../examples/assets/view-behavior.js\"\n>\n\t<fieldset>\n\t\t<legend>Saved reports view</legend>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"reports-view\"\n\t\t\t\tvalue=\"list\"\n\t\t\t\tchecked=\"\"\n\t\t\t/>List</label\n\t\t>\n\t\t<label\n\t\t\t><input type=\"radio\" name=\"reports-view\" value=\"grid\" />Grid</label\n\t\t>\n\t</fieldset>\n</form-multi-switch>\n<ul data-view-preview=\"\">\n\t<li>Weekly sales</li>\n\t<li>Stock levels</li>\n\t<li>Returns</li>\n\t<li>Customer feedback</li>\n</ul>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "report-density",
+			"title": "Comfortable and compact report spacing",
+			"description": "<p>\n\tUse the selected value to change the report list’s line height. The radios\n\tremain ordinary controls while the module loads, and the list keeps its\n\toriginal spacing if setup fails or the control disconnects.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Example: Ordinary radios remain available while loading code 17",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "index/report-density/example.html",
+				"behavior": { "file": "behavior.js", "export": "mountStatus" }
+			},
+			"sources": [
+				{
+					"file": "index/report-density/example.html",
+					"language": "html",
+					"code": "<form-multi-switch\n  id=\"behavior\"\n  script=\"../examples/assets/density-behavior.js\"\n>\n  <fieldset>\n    <legend>Preview spacing</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"preview-density\"\n        value=\"comfortable\"\n        checked=\"\"\n      />Comfortable</label\n    >\n    <label\n      ><input\n        type=\"radio\"\n        name=\"preview-density\"\n        value=\"compact\"\n      />Compact</label\n    >\n  </fieldset>\n</form-multi-switch>\n<p\n  data-status=\"\"\n  aria-live=\"polite\"\n  data-ready-message=\"The preview behavior is ready.\"\n  data-error-message=\"The preview behavior could not load. You can still select an ordinary radio.\"\n>\n  The preview uses its original spacing until the behavior is ready.\n</p>\n<ul data-preview=\"\">\n  <li>First saved report</li>\n  <li>Second saved report</li>\n  <li>Third saved report</li>\n</ul>",
+					"marked": "<mark>&lt;form-multi-switch\n  id=&quot;behavior&quot;\n  script=&quot;../examples/assets/density-behavior.js&quot;\n&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Preview spacing&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;preview-density&quot;\n        value=&quot;comfortable&quot;\n        checked=&quot;&quot;\n      /&gt;Comfortable&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;preview-density&quot;\n        value=&quot;compact&quot;\n      /&gt;Compact&lt;/label\n    &gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>\n&lt;p\n  data-status=&quot;&quot;\n  aria-live=&quot;polite&quot;\n  data-ready-message=&quot;The preview behavior is ready.&quot;\n  data-error-message=&quot;The preview behavior could not load. You can still select an ordinary radio.&quot;\n&gt;\n  The preview uses its original spacing until the behavior is ready.\n&lt;/p&gt;\n&lt;ul data-preview=&quot;&quot;&gt;\n  &lt;li&gt;First saved report&lt;/li&gt;\n  &lt;li&gt;Second saved report&lt;/li&gt;\n  &lt;li&gt;Third saved report&lt;/li&gt;\n&lt;/ul&gt;"
+				},
+				{
+					"file": "behaviors/density-behavior.js",
+					"language": "javascript",
+					"code": "export function initialize(control, { signal }) {\n  const preview = control.parentElement.querySelector('[data-preview]');\n  const original = preview.style.lineHeight;\n  const update = () => {\n    preview.style.lineHeight = control.value === 'compact' ? '1.2' : '2.4';\n  };\n  control.addEventListener('form-multi-switch:change', update, { signal });\n  update();\n  return () => {\n    preview.style.lineHeight = original;\n  };\n}",
+					"marked": "<mark>export function initialize(control, { signal }) {\n  const preview = control.parentElement.querySelector('[data-preview]');\n  const original = preview.style.lineHeight;\n  const update = () =&gt; {\n    preview.style.lineHeight = control.value === 'compact' ? '1.2' : '2.4';\n  };\n  control.addEventListener('form-multi-switch:change', update, { signal });\n  update();\n  return () =&gt; {\n    preview.style.lineHeight = original;\n  };\n}</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch\n\tid=\"behavior\"\n\tscript=\"../examples/assets/density-behavior.js\"\n>\n\t<fieldset>\n\t\t<legend>Preview spacing</legend>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"preview-density\"\n\t\t\t\tvalue=\"comfortable\"\n\t\t\t\tchecked=\"\"\n\t\t\t/>Comfortable</label\n\t\t>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"preview-density\"\n\t\t\t\tvalue=\"compact\"\n\t\t\t/>Compact</label\n\t\t>\n\t</fieldset>\n</form-multi-switch>\n<p\n\tdata-status=\"\"\n\taria-live=\"polite\"\n\tdata-ready-message=\"The preview behavior is ready.\"\n\tdata-error-message=\"The preview behavior could not load. You can still select an ordinary radio.\"\n>\n\tThe preview uses its original spacing until the behavior is ready.\n</p>\n<ul data-preview=\"\">\n\t<li>First saved report</li>\n\t<li>Second saved report</li>\n\t<li>Third saved report</li>\n</ul>\n",
+			"styles": "",
+			"behavior": "export function mountDensity(root) {\n\tconst control = root.querySelector('#js-density');\n\tconst button = root.querySelector('#set-density');\n\tconst controller = new AbortController();\n\tconst hidden = button.hidden;\n\tcustomElements.whenDefined('form-multi-switch').then(async () => {\n\t\tif (controller.signal.aborted) return;\n\t\ttry {\n\t\t\tcontrol.configure({\n\t\t\t\tname: 'density',\n\t\t\t\tlabel: 'Display density',\n\t\t\t\tchoices: [\n\t\t\t\t\t{ label: 'Comfortable', value: 'comfortable' },\n\t\t\t\t\t{ label: 'Compact', value: 'compact' },\n\t\t\t\t\t{ label: 'Condensed', value: 'condensed' },\n\t\t\t\t],\n\t\t\t\tvalue: 'comfortable',\n\t\t\t});\n\t\t\tawait control.ready;\n\t\t\tif (controller.signal.aborted) return;\n\t\t\tbutton.hidden = false;\n\t\t\tbutton.addEventListener(\n\t\t\t\t'click',\n\t\t\t\t() => {\n\t\t\t\t\tcontrol.value = 'compact';\n\t\t\t\t},\n\t\t\t\t{ signal: controller.signal },\n\t\t\t);\n\t\t} catch (error) {\n\t\t\tconsole.error(\n\t\t\t\t'The configured demo control could not initialize.',\n\t\t\t\terror,\n\t\t\t);\n\t\t}\n\t});\n\treturn () => {\n\t\tcontroller.abort();\n\t\tbutton.hidden = hidden;\n\t};\n}\n\nexport function mountForm(root) {\n\tconst form = root.querySelector('#required-form');\n\tconst controller = new AbortController();\n\tform.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tevent.preventDefault();\n\t\t\tform.querySelector('output').textContent = JSON.stringify(\n\t\t\t\tObject.fromEntries(new FormData(form)),\n\t\t\t);\n\t\t},\n\t\t{ signal: controller.signal },\n\t);\n\treturn () => controller.abort();\n}\n\nexport function mountEvents(root) {\n\tconst control = root.querySelector('#event-view');\n\tconst output = root.querySelector('#event-log');\n\tconst controller = new AbortController();\n\tconst entries = [];\n\tfor (const name of ['activate', 'change']) {\n\t\tcontrol.addEventListener(\n\t\t\t`form-multi-switch:${name}`,\n\t\t\t(event) => {\n\t\t\t\tentries.unshift(`${name} ${JSON.stringify(event.detail)}`);\n\t\t\t\tentries.length = Math.min(entries.length, 6);\n\t\t\t\toutput.textContent = entries.join('\\n');\n\t\t\t},\n\t\t\t{ signal: controller.signal },\n\t\t);\n\t}\n\treturn () => controller.abort();\n}\n\nexport function mountStatus(root) {\n\tconst control = root.querySelector('#behavior');\n\tconst status = root.querySelector('[data-status]');\n\tconst controller = new AbortController();\n\tconst update = () => {\n\t\tif (control.state === 'ready')\n\t\t\tstatus.textContent = status.dataset.readyMessage;\n\t\tif (control.state === 'error')\n\t\t\tstatus.textContent = status.dataset.errorMessage;\n\t};\n\tfor (const name of ['ready', 'error'])\n\t\tcontrol.addEventListener(`form-multi-switch:${name}`, update, {\n\t\t\tsignal: controller.signal,\n\t\t});\n\tupdate();\n\treturn () => controller.abort();\n}\n",
+			"behaviorPath": "../examples/./behavior.js"
+		},
+		{
+			"id": "view-interaction-events",
+			"title": "Observe a view selection",
+			"description": "<p>\n\tSelect Grid, then select it again.\n\t<code>change</code> reports a new selection; <code>activate</code> also\n\tfires when someone activates the selected choice. Setting\n\t<code>value</code> or resetting a form doesn’t fire these interaction\n\tevents. Native <code>input</code> and <code>change</code> events still come\n\tfrom the radios.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Example: Interaction events from this page code 19",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "index/view-interaction-events/example.html",
+				"behavior": { "file": "behavior.js", "export": "mountEvents" }
+			},
+			"sources": [
+				{
+					"file": "index/view-interaction-events/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"event-view\">\n  <fieldset>\n    <legend>View</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"event-view\"\n        value=\"list\"\n        checked=\"\"\n      />List</label\n    >\n    <label><input type=\"radio\" name=\"event-view\" value=\"grid\" />Grid</label>\n  </fieldset>\n</form-multi-switch>\n<pre id=\"event-log\" role=\"log\" aria-live=\"polite\">\nSelect a view to inspect its events.</pre>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;event-view&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;View&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;event-view&quot;\n        value=&quot;list&quot;\n        checked=&quot;&quot;\n      /&gt;List&lt;/label\n    &gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;event-view&quot; value=&quot;grid&quot; /&gt;Grid&lt;/label&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>\n&lt;pre id=&quot;event-log&quot; role=&quot;log&quot; aria-live=&quot;polite&quot;&gt;\nSelect a view to inspect its events.&lt;/pre&gt;"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mountEvents(root) {\n  const control = root.querySelector('#event-view');\n  const output = root.querySelector('#event-log');\n  const controller = new AbortController();\n  const entries = [];\n  for (const name of ['activate', 'change']) {\n    control.addEventListener(\n      `form-multi-switch:${name}`,\n      (event) => {\n        entries.unshift(`${name} ${JSON.stringify(event.detail)}`);\n        entries.length = Math.min(entries.length, 6);\n        output.textContent = entries.join('\\n');\n      },\n      { signal: controller.signal },\n    );\n  }\n  return () => controller.abort();\n}",
+					"marked": "<mark>export function mountEvents(root) {</mark>\n<mark>  const control = root.querySelector('#event-view');</mark>\n<mark>  const output = root.querySelector('#event-log');</mark>\n<mark>  const controller = new AbortController();</mark>\n<mark>  const entries = [];</mark>\n<mark>  for (const name of ['activate', 'change']) {</mark>\n<mark>    control.addEventListener(</mark>\n<mark>      `form-multi-switch:${name}`,</mark>\n<mark>      (event) =&gt; {</mark>\n<mark>        entries.unshift(`${name} ${JSON.stringify(event.detail)}`);</mark>\n<mark>        entries.length = Math.min(entries.length, 6);</mark>\n<mark>        output.textContent = entries.join('\\n');</mark>\n<mark>      },</mark>\n<mark>      { signal: controller.signal },</mark>\n<mark>    );</mark>\n<mark>  }</mark>\n<mark>  return () =&gt; controller.abort();</mark>\n<mark>}</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch id=\"event-view\">\n\t<fieldset>\n\t\t<legend>View</legend>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"event-view\"\n\t\t\t\tvalue=\"list\"\n\t\t\t\tchecked=\"\"\n\t\t\t/>List</label\n\t\t>\n\t\t<label><input type=\"radio\" name=\"event-view\" value=\"grid\" />Grid</label>\n\t</fieldset>\n</form-multi-switch>\n<pre id=\"event-log\" role=\"log\" aria-live=\"polite\">\nSelect a view to inspect its events.</pre>\n",
+			"styles": "",
+			"behavior": "export function mountDensity(root) {\n\tconst control = root.querySelector('#js-density');\n\tconst button = root.querySelector('#set-density');\n\tconst controller = new AbortController();\n\tconst hidden = button.hidden;\n\tcustomElements.whenDefined('form-multi-switch').then(async () => {\n\t\tif (controller.signal.aborted) return;\n\t\ttry {\n\t\t\tcontrol.configure({\n\t\t\t\tname: 'density',\n\t\t\t\tlabel: 'Display density',\n\t\t\t\tchoices: [\n\t\t\t\t\t{ label: 'Comfortable', value: 'comfortable' },\n\t\t\t\t\t{ label: 'Compact', value: 'compact' },\n\t\t\t\t\t{ label: 'Condensed', value: 'condensed' },\n\t\t\t\t],\n\t\t\t\tvalue: 'comfortable',\n\t\t\t});\n\t\t\tawait control.ready;\n\t\t\tif (controller.signal.aborted) return;\n\t\t\tbutton.hidden = false;\n\t\t\tbutton.addEventListener(\n\t\t\t\t'click',\n\t\t\t\t() => {\n\t\t\t\t\tcontrol.value = 'compact';\n\t\t\t\t},\n\t\t\t\t{ signal: controller.signal },\n\t\t\t);\n\t\t} catch (error) {\n\t\t\tconsole.error(\n\t\t\t\t'The configured demo control could not initialize.',\n\t\t\t\terror,\n\t\t\t);\n\t\t}\n\t});\n\treturn () => {\n\t\tcontroller.abort();\n\t\tbutton.hidden = hidden;\n\t};\n}\n\nexport function mountForm(root) {\n\tconst form = root.querySelector('#required-form');\n\tconst controller = new AbortController();\n\tform.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tevent.preventDefault();\n\t\t\tform.querySelector('output').textContent = JSON.stringify(\n\t\t\t\tObject.fromEntries(new FormData(form)),\n\t\t\t);\n\t\t},\n\t\t{ signal: controller.signal },\n\t);\n\treturn () => controller.abort();\n}\n\nexport function mountEvents(root) {\n\tconst control = root.querySelector('#event-view');\n\tconst output = root.querySelector('#event-log');\n\tconst controller = new AbortController();\n\tconst entries = [];\n\tfor (const name of ['activate', 'change']) {\n\t\tcontrol.addEventListener(\n\t\t\t`form-multi-switch:${name}`,\n\t\t\t(event) => {\n\t\t\t\tentries.unshift(`${name} ${JSON.stringify(event.detail)}`);\n\t\t\t\tentries.length = Math.min(entries.length, 6);\n\t\t\t\toutput.textContent = entries.join('\\n');\n\t\t\t},\n\t\t\t{ signal: controller.signal },\n\t\t);\n\t}\n\treturn () => controller.abort();\n}\n\nexport function mountStatus(root) {\n\tconst control = root.querySelector('#behavior');\n\tconst status = root.querySelector('[data-status]');\n\tconst controller = new AbortController();\n\tconst update = () => {\n\t\tif (control.state === 'ready')\n\t\t\tstatus.textContent = status.dataset.readyMessage;\n\t\tif (control.state === 'error')\n\t\t\tstatus.textContent = status.dataset.errorMessage;\n\t};\n\tfor (const name of ['ready', 'error'])\n\t\tcontrol.addEventListener(`form-multi-switch:${name}`, update, {\n\t\t\tsignal: controller.signal,\n\t\t});\n\tupdate();\n\treturn () => controller.abort();\n}\n",
+			"behaviorPath": "../examples/./behavior.js"
+		},
+		{
+			"id": "appearance-icons",
+			"title": "System, light, and dark choices",
+			"description": "<p>\n\tKeep a text label for every radio and add decorative CSS masks.\n\t<code>icon-only</code> visually hides the text after enhancement; assistive\n\ttechnology can still read each label. In forced colors, this demo shows the\n\ttext instead of the masked icons.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Appearance icons code",
+				"live": "Live example"
+			},
+			"live": { "html": "index/appearance-icons/example.html" },
+			"sources": [
+				{
+					"file": "index/appearance-icons/example.html",
+					"language": "html",
+					"code": "<form-multi-switch\n  id=\"icons\"\n  class=\"icons pill\"\n  name=\"appearance\"\n  label=\"Appearance preview\"\n  choices='[{\"label\":\"System\",\"value\":\"system\"},{\"label\":\"Light\",\"value\":\"light\"},{\"label\":\"Dark\",\"value\":\"dark\"}]'\n  value=\"system\"\n  icon-only=\"\"\n></form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch\n  id=&quot;icons&quot;\n  class=&quot;icons pill&quot;\n  name=&quot;appearance&quot;\n  label=&quot;Appearance preview&quot;\n  choices='[{&quot;label&quot;:&quot;System&quot;,&quot;value&quot;:&quot;system&quot;},{&quot;label&quot;:&quot;Light&quot;,&quot;value&quot;:&quot;light&quot;},{&quot;label&quot;:&quot;Dark&quot;,&quot;value&quot;:&quot;dark&quot;}]'\n  value=&quot;system&quot;\n  icon-only=&quot;&quot;\n&gt;&lt;/form-multi-switch&gt;</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "\n.pill {\n  --multi-switch-radius: 999px;\n}\n\n.icons [data-multi-switch-choice]::before {\n  content: '';\n  inline-size: 1.4em;\n  block-size: 1.4em;\n  background: currentColor;\n  mask: var(--choice-icon) center / contain no-repeat;\n}\n\n.icons [data-value='system'] {\n  --choice-icon: url('../examples/assets/monitor.svg');\n}\n\n.icons [data-value='light'] {\n  --choice-icon: url('../examples/assets/sun.svg');\n}\n\n.icons [data-value='dark'] {\n  --choice-icon: url('../examples/assets/moon.svg');\n}\n\n@media (forced-colors: active) {\n  .icons [data-multi-switch-choice]::before {\n    display: none;\n  }\n\n  .icons[icon-only] [data-multi-switch-label] {\n    position: static;\n    inline-size: auto;\n    block-size: auto;\n    margin: 0;\n    overflow: visible;\n    clip-path: none;\n    white-space: normal;\n  }\n}",
+					"marked": "<mark>\n.pill {\n  --multi-switch-radius: 999px;\n}\n\n.icons [data-multi-switch-choice]::before {\n  content: '';\n  inline-size: 1.4em;\n  block-size: 1.4em;\n  background: currentColor;\n  mask: var(--choice-icon) center / contain no-repeat;\n}\n\n.icons [data-value='system'] {\n  --choice-icon: url('../examples/assets/monitor.svg');\n}\n\n.icons [data-value='light'] {\n  --choice-icon: url('../examples/assets/sun.svg');\n}\n\n.icons [data-value='dark'] {\n  --choice-icon: url('../examples/assets/moon.svg');\n}\n\n@media (forced-colors: active) {\n  .icons [data-multi-switch-choice]::before {\n    display: none;\n  }\n\n  .icons[icon-only] [data-multi-switch-label] {\n    position: static;\n    inline-size: auto;\n    block-size: auto;\n    margin: 0;\n    overflow: visible;\n    clip-path: none;\n    white-space: normal;\n  }\n}</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<form-multi-switch\n\tid=\"icons\"\n\tclass=\"icons pill\"\n\tname=\"appearance\"\n\tlabel=\"Appearance preview\"\n\tchoices='[{\"label\":\"System\",\"value\":\"system\"},{\"label\":\"Light\",\"value\":\"light\"},{\"label\":\"Dark\",\"value\":\"dark\"}]'\n\tvalue=\"system\"\n\ticon-only=\"\"\n></form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "branded-pill",
+			"title": "Different colors and a pill outline",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Branded pill code", "live": "Live example" },
+			"live": { "html": "index/branded-pill/example.html" },
+			"sources": [
+				{
+					"file": "index/branded-pill/example.html",
+					"language": "html",
+					"code": "<form-multi-switch\n  id=\"branded\"\n  class=\"branded pill\"\n  name=\"report-period\"\n  label=\"Report period\"\n  choices='[{\"label\":\"Day\",\"value\":\"day\"},{\"label\":\"Week\",\"value\":\"week\"},{\"label\":\"Month\",\"value\":\"month\"}]'\n  value=\"week\"\n></form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch\n  id=&quot;branded&quot;\n  class=&quot;branded pill&quot;\n  name=&quot;report-period&quot;\n  label=&quot;Report period&quot;\n  choices='[{&quot;label&quot;:&quot;Day&quot;,&quot;value&quot;:&quot;day&quot;},{&quot;label&quot;:&quot;Week&quot;,&quot;value&quot;:&quot;week&quot;},{&quot;label&quot;:&quot;Month&quot;,&quot;value&quot;:&quot;month&quot;}]'\n  value=&quot;week&quot;\n&gt;&lt;/form-multi-switch&gt;</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "\n.pill {\n  --multi-switch-radius: 999px;\n}\n\n.branded {\n  --multi-switch-border: #173f63;\n  --multi-switch-background: #eef4ff;\n  --multi-switch-color: #173f63;\n  --multi-switch-selected-background: #173f63;\n  --multi-switch-selected-color: #fff;\n}",
+					"marked": "<mark>\n.pill {\n  --multi-switch-radius: 999px;\n}\n\n.branded {\n  --multi-switch-border: #173f63;\n  --multi-switch-background: #eef4ff;\n  --multi-switch-color: #173f63;\n  --multi-switch-selected-background: #173f63;\n  --multi-switch-selected-color: #fff;\n}</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch\n\tid=\"branded\"\n\tclass=\"branded pill\"\n\tname=\"report-period\"\n\tlabel=\"Report period\"\n\tchoices='[{\"label\":\"Day\",\"value\":\"day\"},{\"label\":\"Week\",\"value\":\"week\"},{\"label\":\"Month\",\"value\":\"month\"}]'\n\tvalue=\"week\"\n></form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "keyboard-focus-ring",
+			"title": "Customize the keyboard focus ring",
+			"description": "<p>\n\tSet <code>--multi-switch-outline</code> for the whole focus ring and\n\t<code>--multi-switch-outline-offset</code> for its distance from the\n\tsegment. The radio keeps focus; the component draws the ring on its label\n\twhen the radio matches <code>:focus-visible</code>. No extra label selector\n\tor tab stop is needed.\n</p>\n<p>\n\tThese properties work with wrapping and separate labels, including in forced\n\tcolors. You can share a custom property with your site’s focus rule, as\n\tshown here. Use Tab to reach the group and arrow keys to change its\n\tselection.\n</p>\n<p>\n\tFor a browser-styled ring, set\n\t<code>--multi-switch-outline: auto CanvasText</code>. Browsers may use their\n\town painted color for an <code>auto</code> ring, so check its rendered\n\tcontrast.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Custom keyboard focus code",
+				"live": "Live example"
+			},
+			"live": { "html": "index/keyboard-focus-ring/example.html" },
+			"sources": [
+				{
+					"file": "index/keyboard-focus-ring/example.html",
+					"language": "html",
+					"code": "<form-multi-switch id=\"custom-focus\" class=\"custom-focus\">\n  <fieldset>\n    <legend>Result order</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"result-order\"\n        value=\"recommended\"\n        checked=\"\"\n      />Recommended</label\n    >\n    <label\n      ><input\n        type=\"radio\"\n        name=\"result-order\"\n        value=\"newest\"\n      />Newest</label\n    >\n    <label\n      ><input\n        type=\"radio\"\n        name=\"result-order\"\n        value=\"oldest\"\n      />Oldest</label\n    >\n  </fieldset>\n</form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch id=&quot;custom-focus&quot; class=&quot;custom-focus&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Result order&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;result-order&quot;\n        value=&quot;recommended&quot;\n        checked=&quot;&quot;\n      /&gt;Recommended&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;result-order&quot;\n        value=&quot;newest&quot;\n      /&gt;Newest&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;result-order&quot;\n        value=&quot;oldest&quot;\n      /&gt;Oldest&lt;/label\n    &gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "\n.custom-focus {\n  --demo-focus-ring: 4px dashed CanvasText;\n  --multi-switch-outline: var(--demo-focus-ring);\n  --multi-switch-outline-offset: 4px;\n}",
+					"marked": "<mark>\n.custom-focus {\n  --demo-focus-ring: 4px dashed CanvasText;\n  --multi-switch-outline: var(--demo-focus-ring);\n  --multi-switch-outline-offset: 4px;\n}</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch id=\"custom-focus\" class=\"custom-focus\">\n\t<fieldset>\n\t\t<legend>Result order</legend>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"result-order\"\n\t\t\t\tvalue=\"recommended\"\n\t\t\t\tchecked=\"\"\n\t\t\t/>Recommended</label\n\t\t>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"result-order\"\n\t\t\t\tvalue=\"newest\"\n\t\t\t/>Newest</label\n\t\t>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"result-order\"\n\t\t\t\tvalue=\"oldest\"\n\t\t\t/>Oldest</label\n\t\t>\n\t</fieldset>\n</form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "underlined-selection",
+			"title": "Underlined instead of a filled segment",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Underlined selection code",
+				"live": "Live example"
+			},
+			"live": { "html": "index/underlined-selection/example.html" },
+			"sources": [
+				{
+					"file": "index/underlined-selection/example.html",
+					"language": "html",
+					"code": "<form-multi-switch\n  id=\"underline\"\n  class=\"underline\"\n  name=\"results\"\n  label=\"Show results\"\n  choices='[{\"label\":\"All\",\"value\":\"all\"},{\"label\":\"Unread\",\"value\":\"unread\"},{\"label\":\"Saved\",\"value\":\"saved\"}]'\n  value=\"unread\"\n></form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch\n  id=&quot;underline&quot;\n  class=&quot;underline&quot;\n  name=&quot;results&quot;\n  label=&quot;Show results&quot;\n  choices='[{&quot;label&quot;:&quot;All&quot;,&quot;value&quot;:&quot;all&quot;},{&quot;label&quot;:&quot;Unread&quot;,&quot;value&quot;:&quot;unread&quot;},{&quot;label&quot;:&quot;Saved&quot;,&quot;value&quot;:&quot;saved&quot;}]'\n  value=&quot;unread&quot;\n&gt;&lt;/form-multi-switch&gt;</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "\n.underline {\n  --multi-switch-radius: 0;\n  --multi-switch-border: transparent;\n  --multi-switch-selected-background: Canvas;\n  --multi-switch-selected-color: CanvasText;\n}\n\n.underline [data-multi-switch-choice] {\n  border-block-end: 2px solid currentColor;\n}\n\n.underline [data-multi-switch-choice][data-selected] {\n  border-block-end: 4px solid currentColor;\n  box-shadow: none;\n  font-weight: 700;\n}",
+					"marked": "<mark>\n.underline {\n  --multi-switch-radius: 0;\n  --multi-switch-border: transparent;\n  --multi-switch-selected-background: Canvas;\n  --multi-switch-selected-color: CanvasText;\n}\n\n.underline [data-multi-switch-choice] {\n  border-block-end: 2px solid currentColor;\n}\n\n.underline [data-multi-switch-choice][data-selected] {\n  border-block-end: 4px solid currentColor;\n  box-shadow: none;\n  font-weight: 700;\n}</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch\n\tid=\"underline\"\n\tclass=\"underline\"\n\tname=\"results\"\n\tlabel=\"Show results\"\n\tchoices='[{\"label\":\"All\",\"value\":\"all\"},{\"label\":\"Unread\",\"value\":\"unread\"},{\"label\":\"Saved\",\"value\":\"saved\"}]'\n\tvalue=\"unread\"\n></form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "sliding-selection",
+			"title": "A highlight that slides between choices",
+			"description": "<p>\n\tA CSS-only outline follows the selected radio. Choose another option to see\n\tit slide; reduced-motion preferences disable the transition. In forced\n\tcolors, the selected choice also keeps an underline.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Sliding selection code",
+				"live": "Live example"
+			},
+			"live": { "html": "index/sliding-selection/example.html" },
+			"sources": [
+				{
+					"file": "index/sliding-selection/example.html",
+					"language": "html",
+					"code": "<form-multi-switch\n  id=\"sliding-highlight\"\n  class=\"sliding-highlight\"\n  name=\"layout\"\n  label=\"Reading layout\"\n  choices='[{\"label\":\"List\",\"value\":\"list\"},{\"label\":\"Grid\",\"value\":\"grid\"},{\"label\":\"Table\",\"value\":\"table\"}]'\n  value=\"grid\"\n></form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch\n  id=&quot;sliding-highlight&quot;\n  class=&quot;sliding-highlight&quot;\n  name=&quot;layout&quot;\n  label=&quot;Reading layout&quot;\n  choices='[{&quot;label&quot;:&quot;List&quot;,&quot;value&quot;:&quot;list&quot;},{&quot;label&quot;:&quot;Grid&quot;,&quot;value&quot;:&quot;grid&quot;},{&quot;label&quot;:&quot;Table&quot;,&quot;value&quot;:&quot;table&quot;}]'\n  value=&quot;grid&quot;\n&gt;&lt;/form-multi-switch&gt;</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "\n.sliding-highlight [data-multi-switch-group] {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n\n.sliding-highlight [data-multi-switch-group] > legend {\n  grid-column: 1 / -1;\n}\n\n.sliding-highlight [data-multi-switch-group]::before {\n  grid-area: 2 / 1;\n  z-index: 0;\n  border-radius: var(--multi-switch-radius, 0.5rem);\n  box-sizing: border-box;\n  border: 2px solid var(--multi-switch-selected-color, CanvasText);\n  background: var(--multi-switch-selected-background, Canvas);\n  content: '';\n  transition: transform 300ms ease;\n}\n\n.sliding-highlight [data-multi-switch-choice] {\n  grid-row: 2;\n  z-index: 1;\n  margin: 0;\n  border-color: transparent;\n  background: transparent;\n  color: var(--multi-switch-color, CanvasText);\n  box-shadow: none;\n}\n\n.sliding-highlight [data-multi-switch-choice][data-selected] {\n  color: var(--multi-switch-selected-color, CanvasText);\n}\n\n.sliding-highlight [data-value='list'] {\n  grid-column: 1;\n}\n\n.sliding-highlight [data-value='grid'] {\n  grid-column: 2;\n}\n\n.sliding-highlight [data-value='table'] {\n  grid-column: 3;\n}\n\n.sliding-highlight\n  [data-multi-switch-group]:has([data-value='grid'][data-selected])::before {\n  transform: translateX(100%);\n}\n\n.sliding-highlight\n  [data-multi-switch-group]:has([data-value='table'][data-selected])::before {\n  transform: translateX(200%);\n}\n\n.sliding-highlight\n  [data-multi-switch-group]:dir(rtl):has(\n    [data-value='grid'][data-selected]\n  )::before {\n  transform: translateX(-100%);\n}\n\n.sliding-highlight\n  [data-multi-switch-group]:dir(rtl):has(\n    [data-value='table'][data-selected]\n  )::before {\n  transform: translateX(-200%);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .sliding-highlight [data-multi-switch-group]::before {\n    transition: none;\n  }\n}",
+					"marked": "<mark>\n.sliding-highlight [data-multi-switch-group] {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n\n.sliding-highlight [data-multi-switch-group] &gt; legend {\n  grid-column: 1 / -1;\n}\n\n.sliding-highlight [data-multi-switch-group]::before {\n  grid-area: 2 / 1;\n  z-index: 0;\n  border-radius: var(--multi-switch-radius, 0.5rem);\n  box-sizing: border-box;\n  border: 2px solid var(--multi-switch-selected-color, CanvasText);\n  background: var(--multi-switch-selected-background, Canvas);\n  content: '';\n  transition: transform 300ms ease;\n}\n\n.sliding-highlight [data-multi-switch-choice] {\n  grid-row: 2;\n  z-index: 1;\n  margin: 0;\n  border-color: transparent;\n  background: transparent;\n  color: var(--multi-switch-color, CanvasText);\n  box-shadow: none;\n}\n\n.sliding-highlight [data-multi-switch-choice][data-selected] {\n  color: var(--multi-switch-selected-color, CanvasText);\n}\n\n.sliding-highlight [data-value='list'] {\n  grid-column: 1;\n}\n\n.sliding-highlight [data-value='grid'] {\n  grid-column: 2;\n}\n\n.sliding-highlight [data-value='table'] {\n  grid-column: 3;\n}\n\n.sliding-highlight\n  [data-multi-switch-group]:has([data-value='grid'][data-selected])::before {\n  transform: translateX(100%);\n}\n\n.sliding-highlight\n  [data-multi-switch-group]:has([data-value='table'][data-selected])::before {\n  transform: translateX(200%);\n}\n\n.sliding-highlight\n  [data-multi-switch-group]:dir(rtl):has(\n    [data-value='grid'][data-selected]\n  )::before {\n  transform: translateX(-100%);\n}\n\n.sliding-highlight\n  [data-multi-switch-group]:dir(rtl):has(\n    [data-value='table'][data-selected]\n  )::before {\n  transform: translateX(-200%);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .sliding-highlight [data-multi-switch-group]::before {\n    transition: none;\n  }\n}</mark>"
+				}
+			],
+			"storybook": true,
+			"html": "<form-multi-switch\n\tid=\"sliding-highlight\"\n\tclass=\"sliding-highlight\"\n\tname=\"layout\"\n\tlabel=\"Reading layout\"\n\tchoices='[{\"label\":\"List\",\"value\":\"list\"},{\"label\":\"Grid\",\"value\":\"grid\"},{\"label\":\"Table\",\"value\":\"table\"}]'\n\tvalue=\"grid\"\n></form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "manual-registration",
+			"title": "Import without automatic registration",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Import without automatic registration code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "esm/manual-registration/example.html" },
+			"sources": [
+				{
+					"file": "esm/manual-registration/example.html",
+					"language": "html",
+					"code": "<form-multi-switch>\n  <fieldset>\n    <legend>Reading layout</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"layout\"\n        value=\"list\"\n        checked=\"\"\n      />List</label\n    >\n    <label><input type=\"radio\" name=\"layout\" value=\"grid\" />Grid</label>\n    <label><input type=\"radio\" name=\"layout\" value=\"table\" />Table</label>\n  </fieldset>\n</form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Reading layout&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;layout&quot;\n        value=&quot;list&quot;\n        checked=&quot;&quot;\n      /&gt;List&lt;/label\n    &gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;layout&quot; value=&quot;grid&quot; /&gt;Grid&lt;/label&gt;\n    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;layout&quot; value=&quot;table&quot; /&gt;Table&lt;/label&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+				},
+				{
+					"file": "esm/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { FormMultiSwitchElement } from '../form-multi-switch.js';\n  customElements.define('form-multi-switch', FormMultiSwitchElement);\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormMultiSwitchElement } from '../form-multi-switch.js';\n  customElements.define('form-multi-switch', FormMultiSwitchElement);\n&lt;/script&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<form-multi-switch>\n\t<fieldset>\n\t\t<legend>Reading layout</legend>\n\t\t<label\n\t\t\t><input\n\t\t\t\ttype=\"radio\"\n\t\t\t\tname=\"layout\"\n\t\t\t\tvalue=\"list\"\n\t\t\t\tchecked=\"\"\n\t\t\t/>List</label\n\t\t>\n\t\t<label><input type=\"radio\" name=\"layout\" value=\"grid\" />Grid</label>\n\t\t<label><input type=\"radio\" name=\"layout\" value=\"table\" />Table</label>\n\t</fieldset>\n</form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "automatic-registration",
+			"title": "Import the guarded definition helper",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Import the guarded definition helper code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "unpkg/automatic-registration/example.html" },
+			"sources": [
+				{
+					"file": "unpkg/automatic-registration/example.html",
+					"language": "html",
+					"code": "<form-multi-switch\n  name=\"view\"\n  label=\"View\"\n  choices='[{\"label\":\"List\",\"value\":\"list\"},{\"label\":\"Grid\",\"value\":\"grid\"},{\"label\":\"Table\",\"value\":\"table\"}]'\n  value=\"list\"\n></form-multi-switch>",
+					"marked": "<mark>&lt;form-multi-switch\n  name=&quot;view&quot;\n  label=&quot;View&quot;\n  choices='[{&quot;label&quot;:&quot;List&quot;,&quot;value&quot;:&quot;list&quot;},{&quot;label&quot;:&quot;Grid&quot;,&quot;value&quot;:&quot;grid&quot;},{&quot;label&quot;:&quot;Table&quot;,&quot;value&quot;:&quot;table&quot;}]'\n  value=&quot;list&quot;\n&gt;&lt;/form-multi-switch&gt;</mark>"
+				},
+				{
+					"file": "unpkg/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineFormMultiSwitch } from '../define.js';\n  defineFormMultiSwitch();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineFormMultiSwitch } from '../define.js';\n  defineFormMultiSwitch();\n&lt;/script&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<form-multi-switch\n\tname=\"view\"\n\tlabel=\"View\"\n\tchoices='[{\"label\":\"List\",\"value\":\"list\"},{\"label\":\"Grid\",\"value\":\"grid\"},{\"label\":\"Table\",\"value\":\"table\"}]'\n\tvalue=\"list\"\n></form-multi-switch>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	],
+	"assets": [
+		{
+			"file": "behaviors/view-behavior.js",
+			"output": "examples/assets/view-behavior.js"
+		},
+		{
+			"file": "behaviors/density-behavior.js",
+			"output": "examples/assets/density-behavior.js"
+		},
+		{
+			"file": "icons/monitor.svg",
+			"output": "examples/assets/monitor.svg"
+		},
+		{ "file": "icons/sun.svg", "output": "examples/assets/sun.svg" },
+		{ "file": "icons/moon.svg", "output": "examples/assets/moon.svg" }
+	]
+}

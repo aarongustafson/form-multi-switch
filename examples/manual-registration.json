@@ -1,0 +1,26 @@
+{
+	"id": "manual-registration",
+	"title": "Import without automatic registration",
+	"description": "esm/manual-registration/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Import without automatic registration code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "esm/manual-registration/example.html"
+	},
+	"sources": [
+		{
+			"file": "esm/manual-registration/example.html",
+			"language": "html",
+			"include": ["L1-L15"]
+		},
+		{
+			"file": "esm/registration.html",
+			"language": "html"
+		}
+	],
+	"storybook": false
+}
