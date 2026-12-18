@@ -18,11 +18,11 @@ for (const name of ['esm', 'unpkg']) {
 	const path = join(rootDir, file);
 	const content = readFileSync(path, 'utf-8')
 		.replace(
-			new RegExp(`${packageName}@[\\d.]+\\/`, 'g'),
+			new RegExp(`${packageName}@[\\w.+-]+\\/`, 'g'),
 			`${packageName}@${version}/`,
 		)
 		.replace(
-			/(targets version\s*<code>)[\d.]+(<\/code>)/,
+			/(targets version\s*<code>)[\w.+-]+(<\/code>)/,
 			(_match, before, after) => `${before}${version}${after}`,
 		);
 	writeFileSync(path, content, 'utf-8');

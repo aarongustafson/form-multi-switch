@@ -173,8 +173,14 @@
 				{
 					"file": "index/required-preference/example.html",
 					"language": "html",
-					"code": "<form-multi-switch id=\"required\" required=\"\">\n  <fieldset>\n    <legend>Contact preference (required)</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"contact\"\n        value=\"email\"\n        required=\"\"\n      />Email</label\n    >\n    <label\n      ><input\n        type=\"radio\"\n        name=\"contact\"\n        value=\"phone\"\n        required=\"\"\n      />Phone</label\n    >\n  </fieldset>\n</form-multi-switch>",
-					"marked": "<mark>&lt;form-multi-switch id=&quot;required&quot; required=&quot;&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Contact preference (required)&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;contact&quot;\n        value=&quot;email&quot;\n        required=&quot;&quot;\n      /&gt;Email&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;contact&quot;\n        value=&quot;phone&quot;\n        required=&quot;&quot;\n      /&gt;Phone&lt;/label\n    &gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>"
+					"code": "<form id=\"required-form\">\n  <form-multi-switch id=\"required\" required=\"\">\n    <fieldset>\n      <legend>Contact preference (required)</legend>\n      <label\n        ><input\n          type=\"radio\"\n          name=\"contact\"\n          value=\"email\"\n          required=\"\"\n        />Email</label\n      >\n      <label\n        ><input\n          type=\"radio\"\n          name=\"contact\"\n          value=\"phone\"\n          required=\"\"\n        />Phone</label\n      >\n    </fieldset>\n  </form-multi-switch>\n  <p>\n    <button type=\"submit\">Validate preference</button>\n    <button type=\"reset\">Reset form</button>\n  </p>\n  <output aria-live=\"polite\">Choose a preference before submitting.</output>\n</form>",
+					"marked": "&lt;form id=&quot;required-form&quot;&gt;\n  <mark>&lt;form-multi-switch id=&quot;required&quot; required=&quot;&quot;&gt;</mark>\n    &lt;fieldset&gt;\n      &lt;legend&gt;Contact preference (required)&lt;/legend&gt;\n      &lt;label\n        &gt;&lt;input\n          type=&quot;radio&quot;\n          name=&quot;contact&quot;\n          value=&quot;email&quot;\n          required=&quot;&quot;\n        /&gt;Email&lt;/label\n      &gt;\n      &lt;label\n        &gt;&lt;input\n          type=&quot;radio&quot;\n          name=&quot;contact&quot;\n          value=&quot;phone&quot;\n          required=&quot;&quot;\n        /&gt;Phone&lt;/label\n      &gt;\n    &lt;/fieldset&gt;\n  <mark>&lt;/form-multi-switch&gt;</mark>\n  &lt;p&gt;\n    &lt;button type=&quot;submit&quot;&gt;Validate preference&lt;/button&gt;\n    &lt;button type=&quot;reset&quot;&gt;Reset form&lt;/button&gt;\n  &lt;/p&gt;\n  &lt;output aria-live=&quot;polite&quot;&gt;Choose a preference before submitting.&lt;/output&gt;\n&lt;/form&gt;"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mountForm(root) {\n  const form = root.querySelector('#required-form');\n  const controller = new AbortController();\n  form.addEventListener(\n    'submit',\n    (event) => {\n      event.preventDefault();\n      form.querySelector('output').textContent = JSON.stringify(\n        Object.fromEntries(new FormData(form)),\n      );\n    },\n    { signal: controller.signal },\n  );\n  return () => controller.abort();\n}",
+					"marked": "<mark>export function mountForm(root) {</mark>\n<mark>  const form = root.querySelector('#required-form');</mark>\n<mark>  const controller = new AbortController();</mark>\n<mark>  form.addEventListener(</mark>\n<mark>    'submit',</mark>\n<mark>    (event) =&gt; {</mark>\n<mark>      event.preventDefault();</mark>\n<mark>      form.querySelector('output').textContent = JSON.stringify(</mark>\n<mark>        Object.fromEntries(new FormData(form)),</mark>\n<mark>      );</mark>\n<mark>    },</mark>\n<mark>    { signal: controller.signal },</mark>\n<mark>  );</mark>\n<mark>  return () =&gt; controller.abort();</mark>\n<mark>}</mark>"
 				}
 			],
 			"storybook": true,
@@ -311,7 +317,7 @@
 		{
 			"id": "saved-reports-view",
 			"title": "Example: Switch between a list and a grid",
-			"description": "<p>\n\tThis script reads the selected value and changes how the saved reports are\n\tdisplayed. You don’t need a separate\n\t<code>&lt;script&gt;</code> element to load it.\n</p>\n",
+			"description": "<p>\n\tSave the\n\t<a href=\"../examples/assets/view-behavior.js\" download=\"view-behavior.js\"\n\t\t>view behavior module</a\n\t>\n\tat <code>../examples/assets/view-behavior.js</code>, relative to your page.\n\tIt reads the selected value and changes how the saved reports are displayed.\n\tThe <code>script</code> attribute loads that file, so you don’t need a\n\tseparate <code>&lt;script&gt;</code> element.\n</p>\n",
 			"lang": "en",
 			"dir": "ltr",
 			"labels": {
@@ -325,12 +331,6 @@
 					"language": "html",
 					"code": "<form-multi-switch\n  id=\"script-example\"\n  script=\"../examples/assets/view-behavior.js\"\n>\n  <fieldset>\n    <legend>Saved reports view</legend>\n    <label\n      ><input\n        type=\"radio\"\n        name=\"reports-view\"\n        value=\"list\"\n        checked=\"\"\n      />List</label\n    >\n    <label\n      ><input type=\"radio\" name=\"reports-view\" value=\"grid\" />Grid</label\n    >\n  </fieldset>\n</form-multi-switch>\n<ul data-view-preview=\"\">\n  <li>Weekly sales</li>\n  <li>Stock levels</li>\n  <li>Returns</li>\n  <li>Customer feedback</li>\n</ul>",
 					"marked": "<mark>&lt;form-multi-switch\n  id=&quot;script-example&quot;\n  script=&quot;../examples/assets/view-behavior.js&quot;\n&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Saved reports view&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;reports-view&quot;\n        value=&quot;list&quot;\n        checked=&quot;&quot;\n      /&gt;List&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input type=&quot;radio&quot; name=&quot;reports-view&quot; value=&quot;grid&quot; /&gt;Grid&lt;/label\n    &gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>\n&lt;ul data-view-preview=&quot;&quot;&gt;\n  &lt;li&gt;Weekly sales&lt;/li&gt;\n  &lt;li&gt;Stock levels&lt;/li&gt;\n  &lt;li&gt;Returns&lt;/li&gt;\n  &lt;li&gt;Customer feedback&lt;/li&gt;\n&lt;/ul&gt;"
-				},
-				{
-					"file": "behaviors/view-behavior.js",
-					"language": "javascript",
-					"code": "export function initialize(control, { signal }) {\n  const preview = control.parentElement.querySelector('[data-view-preview]');\n  const update = () => {\n    preview.dataset.view = control.value;\n  };\n  control.addEventListener('form-multi-switch:change', update, { signal });\n  update();\n  return () => preview.removeAttribute('data-view');\n}",
-					"marked": "<mark>export function initialize(control, { signal }) {\n  const preview = control.parentElement.querySelector('[data-view-preview]');\n  const update = () =&gt; {\n    preview.dataset.view = control.value;\n  };\n  control.addEventListener('form-multi-switch:change', update, { signal });\n  update();\n  return () =&gt; preview.removeAttribute('data-view');\n}</mark>"
 				},
 				{
 					"file": "styles.css",
@@ -348,7 +348,7 @@
 		{
 			"id": "report-density",
 			"title": "Comfortable and compact report spacing",
-			"description": "<p>\n\tUse the selected value to change the report list’s line height. The radios\n\tremain ordinary controls while the module loads, and the list keeps its\n\toriginal spacing if setup fails or the control disconnects.\n</p>\n",
+			"description": "<p>\n\tUse the selected value to change the report list’s line height. The radios\n\tremain ordinary controls while the module loads, and the list keeps its\n\toriginal spacing if setup fails or the control disconnects.\n</p>\n<p>\n\tSave the\n\t<a\n\t\thref=\"../examples/assets/density-behavior.js\"\n\t\tdownload=\"density-behavior.js\"\n\t\t>spacing behavior module</a\n\t>\n\tat <code>../examples/assets/density-behavior.js</code>, relative to your\n\tpage. The <code>script</code> attribute loads it as an external module.\n</p>\n",
 			"lang": "en",
 			"dir": "ltr",
 			"labels": {
@@ -367,10 +367,10 @@
 					"marked": "<mark>&lt;form-multi-switch\n  id=&quot;behavior&quot;\n  script=&quot;../examples/assets/density-behavior.js&quot;\n&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Preview spacing&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;preview-density&quot;\n        value=&quot;comfortable&quot;\n        checked=&quot;&quot;\n      /&gt;Comfortable&lt;/label\n    &gt;\n    &lt;label\n      &gt;&lt;input\n        type=&quot;radio&quot;\n        name=&quot;preview-density&quot;\n        value=&quot;compact&quot;\n      /&gt;Compact&lt;/label\n    &gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-multi-switch&gt;</mark>\n&lt;p\n  data-status=&quot;&quot;\n  aria-live=&quot;polite&quot;\n  data-ready-message=&quot;The preview behavior is ready.&quot;\n  data-error-message=&quot;The preview behavior could not load. You can still select an ordinary radio.&quot;\n&gt;\n  The preview uses its original spacing until the behavior is ready.\n&lt;/p&gt;\n&lt;ul data-preview=&quot;&quot;&gt;\n  &lt;li&gt;First saved report&lt;/li&gt;\n  &lt;li&gt;Second saved report&lt;/li&gt;\n  &lt;li&gt;Third saved report&lt;/li&gt;\n&lt;/ul&gt;"
 				},
 				{
-					"file": "behaviors/density-behavior.js",
+					"file": "behavior.js",
 					"language": "javascript",
-					"code": "export function initialize(control, { signal }) {\n  const preview = control.parentElement.querySelector('[data-preview]');\n  const original = preview.style.lineHeight;\n  const update = () => {\n    preview.style.lineHeight = control.value === 'compact' ? '1.2' : '2.4';\n  };\n  control.addEventListener('form-multi-switch:change', update, { signal });\n  update();\n  return () => {\n    preview.style.lineHeight = original;\n  };\n}",
-					"marked": "<mark>export function initialize(control, { signal }) {\n  const preview = control.parentElement.querySelector('[data-preview]');\n  const original = preview.style.lineHeight;\n  const update = () =&gt; {\n    preview.style.lineHeight = control.value === 'compact' ? '1.2' : '2.4';\n  };\n  control.addEventListener('form-multi-switch:change', update, { signal });\n  update();\n  return () =&gt; {\n    preview.style.lineHeight = original;\n  };\n}</mark>"
+					"code": "export function mountStatus(root) {\n  const control = root.querySelector('#behavior');\n  const status = root.querySelector('[data-status]');\n  const controller = new AbortController();\n  const update = () => {\n    if (control.state === 'ready')\n      status.textContent = status.dataset.readyMessage;\n    if (control.state === 'error')\n      status.textContent = status.dataset.errorMessage;\n  };\n  for (const name of ['ready', 'error'])\n    control.addEventListener(`form-multi-switch:${name}`, update, {\n      signal: controller.signal,\n    });\n  update();\n  return () => controller.abort();\n}",
+					"marked": "<mark>export function mountStatus(root) {</mark>\n<mark>  const control = root.querySelector('#behavior');</mark>\n<mark>  const status = root.querySelector('[data-status]');</mark>\n<mark>  const controller = new AbortController();</mark>\n<mark>  const update = () =&gt; {</mark>\n<mark>    if (control.state === 'ready')</mark>\n<mark>      status.textContent = status.dataset.readyMessage;</mark>\n<mark>    if (control.state === 'error')</mark>\n<mark>      status.textContent = status.dataset.errorMessage;</mark>\n<mark>  };</mark>\n<mark>  for (const name of ['ready', 'error'])</mark>\n<mark>    control.addEventListener(`form-multi-switch:${name}`, update, {</mark>\n<mark>      signal: controller.signal,</mark>\n<mark>    });</mark>\n<mark>  update();</mark>\n<mark>  return () =&gt; controller.abort();</mark>\n<mark>}</mark>"
 				}
 			],
 			"storybook": true,

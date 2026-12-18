@@ -72,6 +72,41 @@ it('publishes the existing examples with explicit module and icon closure', () =
 	}
 });
 
+it('shows the form and scoped handler needed to reproduce submission feedback', () => {
+	const catalog = JSON.parse(read('examples/catalog.json'));
+	const example = catalog.examples.find(
+		(entry) => entry.id === 'required-preference',
+	);
+	const html = example.sources.find(
+		(source) => source.language === 'html',
+	).code;
+	expect(html).toContain('<form id="required-form">');
+	expect(html).toContain('type="submit"');
+	expect(html).toContain('type="reset"');
+	expect(html).toContain('<output');
+	expect(html).toContain('</form>');
+	expect(
+		example.sources.some((source) =>
+			source.code.includes('export function mountForm(root)'),
+		),
+	).toBe(true);
+	expect(read('demo/index.html')).toContain('mountForm(document);');
+});
+
+it('offers external behavior files with their save paths instead of inline exports', () => {
+	const catalog = JSON.parse(read('examples/catalog.json'));
+	for (const id of ['saved-reports-view', 'report-density']) {
+		const example = catalog.examples.find((entry) => entry.id === id);
+		const [, script] = /script="([^"]+)"/.exec(example.html);
+		expect(example.description).toContain(`href="${script}"`);
+		expect(example.description).toContain(`<code>${script}</code>`);
+		expect(
+			example.sources.map((source) => source.code).join('\n'),
+		).not.toContain('export function initialize');
+		expect(example.sources[0].code).toContain('</ul>');
+	}
+});
+
 it('stages the actual script and icon dependencies without authoring inputs', async () => {
 	const { buildPages } = await import('../scripts/build-pages.js');
 	const fixture = mkdtempSync(join(tmpdir(), 'switch-pages-'));
@@ -128,6 +163,9 @@ it('commits rebuilt examples and preserves version and tag pushes', () => {
 		git('add', '.');
 		git('commit', '--quiet', '-m', 'Initial fixture');
 		git('push', '--quiet', '--set-upstream', 'origin', 'main');
+		execFileSync('npm', ['version', `${pkg.version}-rc.1+build.2`], {
+			cwd: fixture,
+		});
 		execFileSync('npm', ['version', 'patch'], {
 			cwd: fixture,
 		});

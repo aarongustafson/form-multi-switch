@@ -14,12 +14,7 @@
 	"sources": [
 		{
 			"file": "index/saved-reports-view/example.html",
-			"language": "html",
-			"include": ["L1-L25"]
-		},
-		{
-			"file": "behaviors/view-behavior.js",
-			"language": "javascript"
+			"language": "html"
 		},
 		{
 			"file": "styles.css",

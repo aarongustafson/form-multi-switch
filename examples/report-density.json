@@ -18,12 +18,13 @@
 	"sources": [
 		{
 			"file": "index/report-density/example.html",
-			"language": "html",
-			"include": ["L1-L36"]
+			"language": "html"
 		},
 		{
-			"file": "behaviors/density-behavior.js",
-			"language": "javascript"
+			"file": "behavior.js",
+			"language": "javascript",
+			"include": ["L77-L93"],
+			"highlight": ["L77-L93"]
 		}
 	],
 	"storybook": true

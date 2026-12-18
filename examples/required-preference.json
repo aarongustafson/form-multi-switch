@@ -18,8 +18,13 @@
 	"sources": [
 		{
 			"file": "index/required-preference/example.html",
-			"language": "html",
-			"include": ["L2-L22"]
+			"language": "html"
+		},
+		{
+			"file": "behavior.js",
+			"language": "javascript",
+			"include": ["L42-L56"],
+			"highlight": ["L42-L56"]
 		}
 	],
 	"storybook": true

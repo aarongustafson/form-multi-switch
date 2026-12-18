@@ -697,27 +697,53 @@
 									tabindex="0"
 									aria-label="Example: Selection required code 11"
 									data-language="html"
-								><code><mark>&lt;form-multi-switch id=&quot;required&quot; required=&quot;&quot;&gt;</mark>
-  &lt;fieldset&gt;
-    &lt;legend&gt;Contact preference (required)&lt;/legend&gt;
-    &lt;label
-      &gt;&lt;input
-        type=&quot;radio&quot;
-        name=&quot;contact&quot;
-        value=&quot;email&quot;
-        required=&quot;&quot;
-      /&gt;Email&lt;/label
-    &gt;
-    &lt;label
-      &gt;&lt;input
-        type=&quot;radio&quot;
-        name=&quot;contact&quot;
-        value=&quot;phone&quot;
-        required=&quot;&quot;
-      /&gt;Phone&lt;/label
-    &gt;
-  &lt;/fieldset&gt;
-<mark>&lt;/form-multi-switch&gt;</mark></code></pre>
+								><code>&lt;form id=&quot;required-form&quot;&gt;
+  <mark>&lt;form-multi-switch id=&quot;required&quot; required=&quot;&quot;&gt;</mark>
+    &lt;fieldset&gt;
+      &lt;legend&gt;Contact preference (required)&lt;/legend&gt;
+      &lt;label
+        &gt;&lt;input
+          type=&quot;radio&quot;
+          name=&quot;contact&quot;
+          value=&quot;email&quot;
+          required=&quot;&quot;
+        /&gt;Email&lt;/label
+      &gt;
+      &lt;label
+        &gt;&lt;input
+          type=&quot;radio&quot;
+          name=&quot;contact&quot;
+          value=&quot;phone&quot;
+          required=&quot;&quot;
+        /&gt;Phone&lt;/label
+      &gt;
+    &lt;/fieldset&gt;
+  <mark>&lt;/form-multi-switch&gt;</mark>
+  &lt;p&gt;
+    &lt;button type=&quot;submit&quot;&gt;Validate preference&lt;/button&gt;
+    &lt;button type=&quot;reset&quot;&gt;Reset form&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;output aria-live=&quot;polite&quot;&gt;Choose a preference before submitting.&lt;/output&gt;
+&lt;/form&gt;
+
+&lt;script type="module"&gt;
+<mark>export function mountForm(root) {</mark>
+<mark>  const form = root.querySelector('#required-form');</mark>
+<mark>  const controller = new AbortController();</mark>
+<mark>  form.addEventListener(</mark>
+<mark>    'submit',</mark>
+<mark>    (event) =&gt; {</mark>
+<mark>      event.preventDefault();</mark>
+<mark>      form.querySelector('output').textContent = JSON.stringify(</mark>
+<mark>        Object.fromEntries(new FormData(form)),</mark>
+<mark>      );</mark>
+<mark>    },</mark>
+<mark>    { signal: controller.signal },</mark>
+<mark>  );</mark>
+<mark>  return () =&gt; controller.abort();</mark>
+<mark>}</mark>
+<mark>mountForm(document);</mark>
+&lt;/script&gt;</code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
@@ -1113,9 +1139,18 @@
 				<section class="demo-section" id="saved-reports-view">
 					<h3>Example: Switch between a list and a grid</h3>
 					<p>
-						This script reads the selected value and changes how the
-						saved reports are displayed. You don’t need a separate
-						<code>&lt;script&gt;</code> element to load it.
+						Save the
+						<a
+							href="../examples/assets/view-behavior.js"
+							download="view-behavior.js"
+							>view behavior module</a
+						>
+						at <code>../examples/assets/view-behavior.js</code>,
+						relative to your page. It reads the selected value and
+						changes how the saved reports are displayed. The
+						<code>script</code> attribute loads that file, so you
+						don’t need a separate
+						<code>&lt;script&gt;</code> element.
 					</p>
 
 					<div class="code-demo-pair">
@@ -1156,18 +1191,6 @@
   &lt;li&gt;Returns&lt;/li&gt;
   &lt;li&gt;Customer feedback&lt;/li&gt;
 &lt;/ul&gt;
-
-&lt;script type="module"&gt;
-<mark>export function initialize(control, { signal }) {
-  const preview = control.parentElement.querySelector('[data-view-preview]');
-  const update = () =&gt; {
-    preview.dataset.view = control.value;
-  };
-  control.addEventListener('form-multi-switch:change', update, { signal });
-  update();
-  return () =&gt; preview.removeAttribute('data-view');
-}</mark>
-&lt;/script&gt;
 
 &lt;style&gt;
 <mark>
@@ -1224,6 +1247,17 @@
 						module loads, and the list keeps its original spacing if
 						setup fails or the control disconnects.
 					</p>
+					<p>
+						Save the
+						<a
+							href="../examples/assets/density-behavior.js"
+							download="density-behavior.js"
+							>spacing behavior module</a
+						>
+						at <code>../examples/assets/density-behavior.js</code>,
+						relative to your page. The <code>script</code> attribute
+						loads it as an external module.
+					</p>
 
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
@@ -1276,18 +1310,24 @@
 &lt;/ul&gt;
 
 &lt;script type="module"&gt;
-<mark>export function initialize(control, { signal }) {
-  const preview = control.parentElement.querySelector('[data-preview]');
-  const original = preview.style.lineHeight;
-  const update = () =&gt; {
-    preview.style.lineHeight = control.value === 'compact' ? '1.2' : '2.4';
-  };
-  control.addEventListener('form-multi-switch:change', update, { signal });
-  update();
-  return () =&gt; {
-    preview.style.lineHeight = original;
-  };
-}</mark>
+<mark>export function mountStatus(root) {</mark>
+<mark>  const control = root.querySelector('#behavior');</mark>
+<mark>  const status = root.querySelector('[data-status]');</mark>
+<mark>  const controller = new AbortController();</mark>
+<mark>  const update = () =&gt; {</mark>
+<mark>    if (control.state === 'ready')</mark>
+<mark>      status.textContent = status.dataset.readyMessage;</mark>
+<mark>    if (control.state === 'error')</mark>
+<mark>      status.textContent = status.dataset.errorMessage;</mark>
+<mark>  };</mark>
+<mark>  for (const name of ['ready', 'error'])</mark>
+<mark>    control.addEventListener(`form-multi-switch:${name}`, update, {</mark>
+<mark>      signal: controller.signal,</mark>
+<mark>    });</mark>
+<mark>  update();</mark>
+<mark>  return () =&gt; controller.abort();</mark>
+<mark>}</mark>
+<mark>mountStatus(document);</mark>
 &lt;/script&gt;</code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
