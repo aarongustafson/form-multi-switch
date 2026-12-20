@@ -6,6 +6,33 @@ const pullRequestEvent = (event) =>
 const draftJobGate =
 	/^ {8}if: github\.event_name != 'pull_request' \|\| !github\.event\.pull_request\.draft$/m;
 
+it('preserves per-test browser timing on both successful and failed CI runs', () => {
+	const workflow = readFileSync('.github/workflows/ci.yml', 'utf8').replace(
+		/\r\n/g,
+		'\n',
+	);
+	const browser = workflow.split(/^    browser:\s*$/m)[1];
+	const steps = browser.split(/(?=^ {12}- )/m);
+	const run = steps.find((step) =>
+		step.includes('run: npm run test:browser'),
+	);
+	expect(run).toContain(
+		'--workers=1 --global-timeout=600000 --reporter=dot,json',
+	);
+	expect(run).toMatch(
+		/^ {14}env:\n {18}PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report\/browser-results.json$/m,
+	);
+	const upload = steps.find((step) =>
+		step.includes('name: Preserve browser timing report'),
+	);
+	expect(upload).toBeDefined();
+	expect(upload).toMatch(/^ {14}if: always\(\)$/m);
+	expect(upload).toContain('uses: actions/upload-artifact@v5');
+	expect(upload).toMatch(
+		/^ {18}path: playwright-report\/browser-results.json$/m,
+	);
+});
+
 it('runs CI for pull requests targeting any branch, including stacked PRs', () => {
 	const workflow = readFileSync('.github/workflows/ci.yml', 'utf8');
 	const trigger = workflow.match(

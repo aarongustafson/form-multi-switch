@@ -72,7 +72,17 @@ jobs:
                   node-version: 22.x
                   cache: 'npm'
             - run: npm ci
-            - run: npm run test:browser -- --workers=1 --global-timeout=600000
+            - run: npm run test:browser -- --workers=1 --global-timeout=600000 --reporter=dot,json
+              env:
+                  PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report/browser-results.json
+            - name: Preserve browser timing report
+              if: always()
+              uses: actions/upload-artifact@v5
+              with:
+                  name: browser-timing-report
+                  path: playwright-report/browser-results.json
+                  retention-days: 7
+                  if-no-files-found: error
             - name: Preserve browser failure evidence
               if: failure()
               uses: actions/upload-artifact@v5
