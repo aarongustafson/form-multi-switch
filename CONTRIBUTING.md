@@ -73,6 +73,12 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 - Serve the repository over HTTP and open `test/browser.html` for native browser checks.
 - Check real keyboard interaction and accessible names in the demos.
 
+CI retains a `browser-timing-report` artifact on successful and failed browser
+runs. Its JSON records each test's duration and outcome, including interrupted
+tests. Use it alongside failure traces when investigating the suite's existing
+600-second budget; a successful local run does not establish GitHub runner
+performance.
+
 ## Coding Style
 
 This project uses:
