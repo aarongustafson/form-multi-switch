@@ -73,6 +73,12 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 - Serve the repository over HTTP and open `test/browser.html` for native browser checks.
 - Check real keyboard interaction and accessible names in the demos.
 
+CI retains a `browser-timing-report` artifact on successful and failed browser
+runs. Its JSON records each test's duration and outcome, including interrupted
+tests. Use it alongside failure traces when investigating the suite's existing
+600-second budget; a successful local run does not establish GitHub runner
+performance.
+
 ## Coding Style
 
 This project uses:
@@ -131,3 +137,24 @@ manifest agree; do not rely on a generated inventory or broad snapshot to replac
 the focused regression.
 
 <!-- native-attribute-guidance:end -->
+
+## CI while drafting
+
+Draft pull requests run lint, unit tests, and declared type checks on Node.js 24.
+Marking a pull request ready for review runs the full supported Node.js matrix,
+coverage, and browser checks. Later pushes to a ready pull request, pushes to
+`main`, and manual CI runs also receive full verification.
+
+Lint runs once in the Node.js matrix. Node.js 22 runs the unit suite with coverage
+instead of running it twice. Superseded PR runs are cancelled, including when a
+pull request returns to draft; publication and deployment are unchanged. Skipped
+draft checks do not establish browser or release readiness. Wait for full checks
+on the final revision before merging.
+
+Non-PR CI runs use a unique group for each run. GitHub can replace pending runs
+in a shared group even when cancellation of running jobs is disabled.
+
+Only first attempts share a pull-request concurrency group. Retried runs use
+their own run ID so an older draft retry cannot cancel newer full verification.
+Matrix fail-fast is disabled so a failing Node version cannot cancel the other
+versions or suppress the only lint run.
