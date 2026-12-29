@@ -41,7 +41,7 @@ jobs:
                   cache: 'npm'
 
             - name: Install dependencies
-              run: npm ci
+              run: npm ci --ignore-scripts
 
             - name: Run linter
               if: matrix.node-version == '24.x'
@@ -58,10 +58,34 @@ jobs:
             - name: Check declarations
               run: npm run test:types
 
+    npm-12:
+        if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+        runs-on: ${{ matrix.os }}
+        timeout-minutes: 10
+        strategy:
+            matrix:
+                os: [ubuntu-latest, macos-latest]
+        steps:
+            - uses: actions/checkout@v6
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: '26.x'
+                  cache: 'npm'
+            - name: Install npm 12
+              run: npm install -g npm@12.2.3 --ignore-scripts
+            - name: Install dependencies with reviewed scripts
+              run: npm ci --strict-allow-scripts --allow-git=none --allow-remote=none
+            - run: npm run lint
+            - run: npm run test:run
+
     browser:
         if: github.event_name != 'pull_request' || !github.event.pull_request.draft
         runs-on: ubuntu-latest
         timeout-minutes: 20
+        strategy:
+            fail-fast: false
+            matrix:
+                browser: [chromium, firefox, webkit]
         container:
             image: mcr.microsoft.com/playwright:v1.65.0-noble
             options: --init --ipc=host --user 1001
@@ -71,15 +95,16 @@ jobs:
               with:
                   node-version: 22.x
                   cache: 'npm'
-            - run: npm ci
-            - run: npm run test:browser -- --workers=1 --global-timeout=600000 --reporter=dot,json
+            - run: npm ci --ignore-scripts
+            - run: npm run test:browser -- --project="$PLAYWRIGHT_PROJECT" --workers=1 --global-timeout=600000 --reporter=dot,json
               env:
+                  PLAYWRIGHT_PROJECT: ${{ matrix.browser }}
                   PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report/browser-results.json
             - name: Preserve browser timing report
               if: always()
               uses: actions/upload-artifact@v5
               with:
-                  name: browser-timing-report
+                  name: browser-timing-report-${{ matrix.browser }}
                   path: playwright-report/browser-results.json
                   retention-days: 7
                   if-no-files-found: error
@@ -87,6 +112,6 @@ jobs:
               if: failure()
               uses: actions/upload-artifact@v5
               with:
-                  name: browser-failure-evidence
+                  name: browser-failure-evidence-${{ matrix.browser }}
                   path: test-results/
                   retention-days: 7

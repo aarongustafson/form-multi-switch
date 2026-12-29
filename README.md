@@ -628,6 +628,9 @@ polyfills for older browsers.
 
 ## Development
 
+Follow [the development setup](CONTRIBUTING.md#development-setup) for the
+required Node.js/npm versions and a clean dependency install.
+
 Edit the [authored examples](examples/README.md), then run
 `npm run examples:build` to regenerate the demos and published catalog.
 `npm run pages:build` creates the explicit public site under `_site/`; it
@@ -646,7 +649,6 @@ network data, so review their contents before sharing.
 Clone the repository and run:
 
 ```sh
-npm install
 npm run test:run
 npm run test:coverage
 npm run test:types
