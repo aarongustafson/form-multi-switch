@@ -132,11 +132,16 @@ the required binding may need a separately reviewed solution.
 - Serve the repository over HTTP and open `test/browser.html` for native browser checks.
 - Check real keyboard interaction and accessible names in the demos.
 
-CI retains a `browser-timing-report` artifact on successful and failed browser
-runs. Its JSON records each test's duration and outcome, including interrupted
-tests. Use it alongside failure traces when investigating the suite's existing
-600-second budget; a successful local run does not establish GitHub runner
-performance.
+CI runs Chromium, Firefox, and WebKit in separate jobs. Each keeps one worker
+and the existing 600-second test budget. The browser project comes from the
+fixed CI matrix through `PLAYWRIGHT_PROJECT`; keep that binding when changing
+the reviewed browser command.
+
+Each job retains a `browser-timing-report-<browser>` artifact on successful
+and failed runs. Its JSON records each test's duration and outcome, including
+interrupted tests. Failed runs also retain `browser-failure-evidence-<browser>`.
+Use these reports when investigating timing; a successful local run does not
+establish GitHub runner performance.
 
 ## Coding Style
 

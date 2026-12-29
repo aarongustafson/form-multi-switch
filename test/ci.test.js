@@ -22,9 +22,10 @@ it('preserves per-test browser timing on both successful and failed CI runs', ()
 	expect(run).toContain(
 		'--workers=1 --global-timeout=600000 --reporter=dot,json',
 	);
-	expect(run).toMatch(
-		/^ {14}env:\n {18}PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report\/browser-results.json$/m,
-	);
+	expect(parseYaml(run)[0].env).toEqual({
+		PLAYWRIGHT_PROJECT: '${{ matrix.browser }}',
+		PLAYWRIGHT_JSON_OUTPUT_NAME: 'playwright-report/browser-results.json',
+	});
 	const upload = steps.find((step) =>
 		step.includes('name: Preserve browser timing report'),
 	);
@@ -36,6 +37,32 @@ it('preserves per-test browser timing on both successful and failed CI runs', ()
 	);
 });
 
+it('runs every browser in its own bounded CI job with separate evidence', () => {
+	const { browser } = parseYaml(
+		readFileSync('.github/workflows/ci.yml', 'utf8'),
+	).jobs;
+	expect(browser.strategy).toEqual({
+		'fail-fast': false,
+		matrix: { browser: ['chromium', 'firefox', 'webkit'] },
+	});
+	const run = browser.steps.find((step) =>
+		step.run?.startsWith('npm run test:browser '),
+	);
+	expect(run).toMatchObject({
+		run: 'npm run test:browser -- --project="$PLAYWRIGHT_PROJECT" --workers=1 --global-timeout=600000 --reporter=dot,json',
+		env: { PLAYWRIGHT_PROJECT: '${{ matrix.browser }}' },
+	});
+	for (const [label, artifact] of [
+		['timing report', 'browser-timing-report'],
+		['failure evidence', 'browser-failure-evidence'],
+	]) {
+		const upload = browser.steps.find(
+			(step) => step.name === `Preserve browser ${label}`,
+		);
+		expect(upload.with.name).toBe(`${artifact}-\${{ matrix.browser }}`);
+	}
+});
+
 const strictNpmInstall = [
 	'npm',
 	'ci',
@@ -43,6 +70,8 @@ const strictNpmInstall = [
 	'--allow-git=none',
 	'--allow-remote=none',
 ];
+const reviewedBrowserCommand =
+	'npm run test:browser -- --project="$PLAYWRIGHT_PROJECT" --workers=1 --global-timeout=600000 --reporter=dot,json';
 const reviewedRunCommands = [
 	['npm', 'run', 'lint'],
 	['npm', 'run', 'test:run'],
@@ -62,6 +91,16 @@ const reviewedRunCommands = [
 		'run',
 		'test:browser',
 		'--',
+		'--workers=1',
+		'--global-timeout=600000',
+		'--reporter=dot,json',
+	],
+	[
+		'npm',
+		'run',
+		'test:browser',
+		'--',
+		'--project=$PLAYWRIGHT_PROJECT',
 		'--workers=1',
 		'--global-timeout=600000',
 		'--reporter=dot,json',
@@ -209,6 +248,11 @@ const assertCiInstallPolicy = (
 			expect(job.if).toBe(
 				"github.event_name != 'pull_request' || !github.event.pull_request.draft",
 			);
+		if (name === 'browser')
+			expect(job.strategy).toEqual({
+				'fail-fast': false,
+				matrix: { browser: ['chromium', 'firefox', 'webkit'] },
+			});
 		let nodeReady = false;
 		let pinned = false;
 		let installed = false;
@@ -240,13 +284,15 @@ const assertCiInstallPolicy = (
 				...job.env,
 				...step.env,
 			})) {
-				expect(entry).toEqual([
-					'PLAYWRIGHT_JSON_OUTPUT_NAME',
-					'playwright-report/browser-results.json',
-				]);
-				expect(step.run).toBe(
-					'npm run test:browser -- --workers=1 --global-timeout=600000 --reporter=dot,json',
-				);
+				if (entry[0] === 'PLAYWRIGHT_PROJECT') {
+					expect(name).toBe('browser');
+					expect(entry[1]).toBe('${{ matrix.browser }}');
+				} else
+					expect(entry).toEqual([
+						'PLAYWRIGHT_JSON_OUTPUT_NAME',
+						'playwright-report/browser-results.json',
+					]);
+				expect(step.run).toBe(reviewedBrowserCommand);
 			}
 			if (step.run === undefined) continue;
 			expect(typeof step.run).toBe('string');
@@ -290,6 +336,13 @@ const assertCiInstallPolicy = (
 					expect(installed).toBe(true);
 				if (command[1] === 'run') {
 					expect(reviewedRunCommands).toContainEqual(command);
+					if (command[2] === 'test:browser') {
+						expect(name).toBe('browser');
+						expect(step.run).toBe(reviewedBrowserCommand);
+						expect(step.env?.PLAYWRIGHT_PROJECT).toBe(
+							'${{ matrix.browser }}',
+						);
+					}
 					expect(step.if).toBe(
 						name === 'test'
 							? matrixRunConditions[command[2]]

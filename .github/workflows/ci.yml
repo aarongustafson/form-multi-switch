@@ -82,6 +82,10 @@ jobs:
         if: github.event_name != 'pull_request' || !github.event.pull_request.draft
         runs-on: ubuntu-latest
         timeout-minutes: 20
+        strategy:
+            fail-fast: false
+            matrix:
+                browser: [chromium, firefox, webkit]
         container:
             image: mcr.microsoft.com/playwright:v1.65.0-noble
             options: --init --ipc=host --user 1001
@@ -92,14 +96,15 @@ jobs:
                   node-version: 22.x
                   cache: 'npm'
             - run: npm ci --ignore-scripts
-            - run: npm run test:browser -- --workers=1 --global-timeout=600000 --reporter=dot,json
+            - run: npm run test:browser -- --project="$PLAYWRIGHT_PROJECT" --workers=1 --global-timeout=600000 --reporter=dot,json
               env:
+                  PLAYWRIGHT_PROJECT: ${{ matrix.browser }}
                   PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report/browser-results.json
             - name: Preserve browser timing report
               if: always()
               uses: actions/upload-artifact@v5
               with:
-                  name: browser-timing-report
+                  name: browser-timing-report-${{ matrix.browser }}
                   path: playwright-report/browser-results.json
                   retention-days: 7
                   if-no-files-found: error
@@ -107,6 +112,6 @@ jobs:
               if: failure()
               uses: actions/upload-artifact@v5
               with:
-                  name: browser-failure-evidence
+                  name: browser-failure-evidence-${{ matrix.browser }}
                   path: test-results/
                   retention-days: 7
